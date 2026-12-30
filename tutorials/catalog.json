@@ -1,33 +1,13 @@
 {
-  "subjects": 12,
-  "entries": 610,
-  "pdfs": 29,
-  "chapters": 64,
+  "subjects": 8,
+  "entries": 158,
+  "pdfs": 16,
+  "chapters": 35,
   "courses": [
-    {
-      "id": "math",
-      "title": "数学物理方法",
-      "entries": 112
-    },
-    {
-      "id": "analog",
-      "title": "模拟电子技术基础",
-      "entries": 6
-    },
-    {
-      "id": "digital",
-      "title": "数字电子技术基础",
-      "entries": 298
-    },
     {
       "id": "computer",
       "title": "计算机系统",
       "entries": 8
-    },
-    {
-      "id": "finance",
-      "title": "金融市场基础知识",
-      "entries": 36
     },
     {
       "id": "linux",
@@ -65,6 +45,6 @@
       "entries": 6
     }
   ],
-  "version": "4.33.4",
-  "published": "2026-10-30"
+  "version": "5.0.0-preview.14",
+  "published": "2026-12-30"
 }

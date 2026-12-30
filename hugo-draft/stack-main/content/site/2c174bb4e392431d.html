@@ -1,0 +1,58 @@
+{
+  "title": "DCVC_实验记录01_C++与P帧真实码流验证",
+  "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验记录01_C++与P帧真实码流验证.md.html",
+  "layout": "application",
+  "sourcePath": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验记录01_C++与P帧真实码流验证.md.html",
+  "sourceHead": "<link rel=\"stylesheet\" href=\"DVC_%E8%AE%B2%E8%A7%A3%E8%B5%84%E6%BA%90/vendor/katex.min.css\">\n<link id=\"collection-math-css\" rel=\"stylesheet\" href=\"../../../math/katex.min.css\">\n<style id=\"collection-math-layout\"></style>\n<script defer=\"\" src=\"../../../math/katex.min.js\"></script>\n<script defer=\"\" src=\"../../../math/render.js\"></script>",
+  "sourceStyles": "stack-site/pages/2c174bb4e392431d.css",
+  "sourceKind": "tutorials",
+  "sourceBodyClass": "",
+  "embeddedWidget": false,
+  "build": {
+    "list": "never"
+  }
+}
+
+<div class="source-document " ><main><a class="back" href="../../../../../%E6%95%99%E7%A8%8B%E5%90%88%E9%9B%86.html">← 返回教程合集</a><p class="source">来源：papers/iVc/DCVC_实验记录01_C++与P帧真实码流验证.md · <a href="DCVC_%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%9501_C%2B%2B%E4%B8%8EP%E5%B8%A7%E7%9C%9F%E5%AE%9E%E7%A0%81%E6%B5%81%E9%AA%8C%E8%AF%81.md">原始 Markdown</a></p><p>已继续到<strong>真实运行验证</strong>：本轮编译并调用了官方 C++ 熵编码扩展，也跑通了两个连续 P 帧的真实码流。</p>
+<p>与上次独立 Python 参考验证相比，这次实际执行了官方 CDF/rANS 算法源码。原始算法文件保持不变；使用本机 Python 3.12、PyTorch 所附的现代 pybind11 头文件进行兼容构建。</p>
+<p><strong>C++ 熵编码验证通过：</strong>4106 个整数全部精确恢复，分组解码和缓冲编码均通过；生成的 11484 字节与之前 Python 参考实现逐字节一致。该结论限于本机构建及这个测试向量。</p>
+<p><strong>P 帧验证结果：</strong></p>
+<table>
+<thead>
+<tr>
+<th>项目</th>
+<th>第 1 个 P 帧</th>
+<th>第 2 个 P 帧</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>四段 payload 合计</td>
+<td>96 字节</td>
+<td>96 字节</td>
+</tr>
+<tr>
+<td>完整文件</td>
+<td>120 字节</td>
+<td>120 字节</td>
+</tr>
+<tr>
+<td>文件头</td>
+<td>24 字节</td>
+<td>24 字节</td>
+</tr>
+<tr>
+<td>编解码潜变量与重建</td>
+<td>完全一致</td>
+<td>完全一致</td>
+</tr>
+<tr>
+<td>forward 与真实解码的最大像素差</td>
+<td>0.004465</td>
+<td>0.004172</td>
+</tr>
+</tbody>
+</table>
+<p>第二帧使用第一帧的实际解码结果作参考。结果也实测印证了此前的源码判断：<code>forward()</code> 与真实编解码路径的重建不能默认相同。</p>
+<p>这次使用 <strong>64×64、固定随机初始化的模型</strong>，并显式施加自回归掩码；没有加载训练权重，初始参考为双方预共享，尚未编码 I 帧。因此这些字节数只用于核对流程和文件开销，不能评价论文压缩性能。</p>
+<p>下一步是加载匹配的官方 I/P 权重，运行完整短 GOP，再检查率失真结果。本轮已保存独立实验目录、脚本和原始结果，论文精读状态保持完成。</p></main><script src="DVC_%E8%AE%B2%E8%A7%A3%E8%B5%84%E6%BA%90/vendor/katex.min.js"></script><script>StackPage.querySelectorAll('[data-tex]').forEach(el=>katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('display'),throwOnError:false,strict:'ignore',trust:false}));</script></div>

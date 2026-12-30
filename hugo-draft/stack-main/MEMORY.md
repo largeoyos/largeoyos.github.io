@@ -15,3 +15,5 @@
 - 主站配色通过侧栏切换，保留五套配色与独立的深色模式；个人主页仍是独立站点。
 
 - 个人主页独立 Vercel 项目的根目录为 hugo-draft/stack-personal，使用 cv.largeoyos.me 作为独立构建地址；主站不再发布 /personal/，仅保留独立域名。
+
+- 2026-12-30：主站直接维护 Hugo 正文和适配后的 CSS、JS。删除整站 HTML 导入流程，仅博客继续从 Markdown 生成。

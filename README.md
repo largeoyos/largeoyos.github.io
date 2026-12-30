@@ -3,14 +3,13 @@
 LarGeoYos 的个人静态网站与知识库，集中收录博客、系统化学习笔记、网页游戏、在线工具、全球行情观察和量化学习实验。
 
 - 在线访问：[https://largeoyos.github.io](https://largeoyos.github.io)
-- 当前版本：`v4.33.4`
 - 部署平台：GitHub Pages + Vercel
 
 ## 主要内容
 
 | 模块 | 说明 |
 | --- | --- |
-| [工作主页](index.html) | 每日签到日历、农历与干支信息、古今时钟、运势计算及站点入口 |
+| [工作主页](hugo-draft/stack-main/content/_index.html) | 每日签到日历、农历与干支信息、古今时钟、运势计算及站点入口 |
 | [博客大厅](blog/) | 使用 Markdown 编写的技术文章、效率笔记与碎片知识归档 |
 | [AI 教学](ai-tutorials/) | STM32、数据结构、离散数学、编译原理、信息论、计算机网络、布尔代数及历史类系统笔记 |
 | [教程合集](tutorials/) | 8 个主题、158 个阅读条目与 16 份 PDF，汇集基础课程、PyTorch、视觉研究教材、论文讲解和编码实验 |
@@ -18,57 +17,35 @@ LarGeoYos 的个人静态网站与知识库，集中收录博客、系统化学�
 | [工具箱](tools/) | 矩阵计算器、随机数助手和 fx-991CN X 科学计算器 |
 | [全球行情](markets/) | 基于 TradingView 组件观察美股、港股、A 股、英国股票、黄金、期货与 ETF |
 | [量化实验室](quant-lab/) | 围绕信号、仓位、回测偏差与研究复盘设计的浏览器端互动练习 |
-| [快捷导航](quick-nav/) | 校园、AI 助手、金融市场、工具与娱乐等常用网站入口 |
+| [快捷导航](hugo-draft/stack-main/content/site/quick-nav--index.html) | 校园、AI 助手、金融市场、工具与娱乐等常用网站入口 |
 
 ## 技术架构
 
-- 主站使用原生 HTML、CSS 与 JavaScript，保持纯静态部署和移动端适配。
+- 主站使用 Hugo Extended 和 Stack 主题，交互组件使用原生 HTML、CSS 与 JavaScript，保持纯静态部署和移动端适配。
 - 博客与教程使用 Markdown 存储内容，前端通过 `marked` 渲染，并使用 `highlight.js` 进行代码高亮。
 - 农历与干支信息由 `lunar-javascript` 计算，站点运行时使用本地脚本副本。
 - Acquire 与 fx-991CN X 计算器的源码使用 React、Vite 和 TypeScript，作为 npm workspaces 管理。
 - 全球行情使用 TradingView 外部组件；不同交易所的数据可能为实时、延时或收盘行情。
 - 所有基础页面使用相对路径，兼容 GitHub Pages 与 Vercel 双平台部署。
 
-## 目录结构
-
-```text
-.
-├── index.html                         # 工作主页与每日签到日历
-├── css/                               # 全站共享样式
-├── js/                                # 首页逻辑与本地第三方脚本
-├── blog/                              # 博客列表、渲染页面、索引和 Markdown 文章
-├── ai-tutorials/                      # 教程目录、渲染页面及拆分后的章节
-├── tutorials/                        # 教程合集、完整讲义、论文讲解与配套资源
-├── games/                             # Acquire、合成大西瓜、2048
-├── tools/                             # 矩阵、随机数与科学计算器工具
-├── markets/                           # 全球行情观察页
-├── quant-lab/                         # 量化学习互动实验
-├── quick-nav/                         # 快捷导航页
-├── 待拆解/                            # AI 教程长文源文件
-├── 并购-(acquire)---经典桌游/         # Acquire React + TypeScript 源码
-├── fx-991cn-x-科学计算器/             # 科学计算器 React + TypeScript 源码
-├── auto_split_docs.js                 # 教程增量拆分脚本
-├── CHANGELOG.md                       # 版本更新记录
-└── package.json                       # 根依赖、workspaces 与构建命令
-```
-
-`.nojekyll` 用于保证 GitHub Pages 直接托管静态资源，请勿删除。
-
 ## 本地运行
 
-安装根项目及两个 workspace 的依赖：
+主站使用 Hugo Extended 0.166.0、Go 1.25.5、Node.js 24.14.1 和 npm。首次构建需要联网获取 Stack 主题。主站构建只使用 Node 内置模块。
 
 ```bash
-npm install
+npm run preview:site
 ```
 
-主站会通过 `fetch` 加载 JSON 和 Markdown，请从仓库根目录启动任意静态文件服务器。例如：
+打开 http://localhost:1313/ 。发布前从仓库根目录执行以下命令。
 
 ```bash
-python -m http.server 8000
+npm run build:site
+npm --prefix hugo-draft/stack-main --workspaces=false run verify
 ```
 
-随后访问 `http://localhost:8000/`。
+[主站源码与维护说明](hugo-draft/stack-main/README.md) 列出页面与资源位置。发布目录为 `hugo-draft/stack-main/public/`。独立个人主页保留在 `hugo-draft/stack-personal/`。
+
+仅开发 React 子项目时，先从仓库根目录运行 `npm ci`。
 
 React 子项目可分别启动：
 
@@ -107,7 +84,7 @@ node auto_split_docs.js
 项目遵循语义化版本规范。每次迭代需要：
 
 1. 在 `CHANGELOG.md` 末尾追加版本记录。
-2. 同步更新 `index.html`、`blog/index.html`、`ai-tutorials/index.html`、`games/index.html` 和 `quick-nav/index.html` 的页脚版本号。
+2. 在 `hugo-draft/stack-main/hugo.toml` 中更新页脚版本号。
 
 ## 部署说明
 

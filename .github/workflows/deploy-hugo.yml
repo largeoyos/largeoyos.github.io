@@ -33,8 +33,6 @@ jobs:
           mkdir -p "$RUNNER_TEMP/hugo"
           tar -xzf "$RUNNER_TEMP/hugo.tar.gz" -C "$RUNNER_TEMP/hugo"
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
-      - name: Install site dependencies
-        run: npm ci --prefix hugo-draft/stack-main --workspaces=false
       - name: Build and verify
         run: |
           npm run build:site

@@ -137,16 +137,9 @@ path = 'github.com/CaiJimmy/hugo-theme-stack/v4'
 [[module.mounts]]
 source = 'content'
 target = 'content'
-files = ['page/**', 'post/**']
 [[module.mounts]]
 source = 'generated-content'
 target = 'content'
-[[module.mounts]]
-source = 'generated-site/content'
-target = 'content'
-[[module.mounts]]
-source = 'generated-site/static'
-target = 'static'
 [[module.mounts]]
 source = 'assets'
 target = 'assets'
@@ -168,42 +161,30 @@ target = 'static/assets'
 [[module.mounts]]
 source = '../../css'
 target = 'static/css'
-files = ['! *.css', '! **/*.css']
 [[module.mounts]]
 source = '../../js'
 target = 'static/js'
 [[module.mounts]]
 source = '../../blog'
 target = 'static/blog'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../ai-tutorials'
 target = 'static/ai-tutorials'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../tutorials'
 target = 'static/tutorials'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../games'
 target = 'static/games'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../tools'
 target = 'static/tools'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../markets'
 target = 'static/markets'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../quant-lab'
 target = 'static/quant-lab'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
-[[module.mounts]]
-source = '../../quick-nav'
-target = 'static/quick-nav'
-files = ['! *.html', '! **/*.html', '! *.css', '! **/*.css', '! *.js', '! **/*.js']
 [[module.mounts]]
 source = '../../reports'
 target = 'static/reports'

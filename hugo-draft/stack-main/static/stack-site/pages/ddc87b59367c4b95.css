@@ -1,0 +1,4 @@
+.stack-app{font-family:var(--base-font-family);color:inherit;background:var(--card-background)}.stack-app article{break-before:page}.stack-app h1,
+.stack-app h2,
+.stack-app h3{font-family:var(--base-font-family);line-height:1.35}.stack-app h2{font-size:28px;margin-top:1.8em}.stack-app h3{font-size:20px;margin-top:1.5em}.stack-app p{margin:10px 0}.stack-app pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--base-font-family);background:var(--card-background);padding:16px}.stack-app code{font-family:Consolas,monospace}.stack-app button{padding:10px}.stack-app a{color:inherit}@media print{.stack-app button{display:none}.stack-app{background:var(--card-background)}.stack-app article{break-before:page}.stack-app pre{break-inside:auto}.stack-app h2,
+.stack-app h3{break-after:avoid}}

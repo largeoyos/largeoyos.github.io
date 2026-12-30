@@ -44,3 +44,12 @@ for (const category of new Set(posts.map(post => post.category))) {
 }
 
 console.log(`Imported ${posts.length} original blog posts into the Stack draft.`);
+
+// Keep the historical /workspace.html URL and its metadata in sync with the homepage.
+const home = readFileSync(resolve(project, 'content/_index.html'), 'utf8');
+const separator = home.indexOf('\n\n');
+const metadata = JSON.parse(home.slice(0, separator));
+metadata.url = '/workspace.html';
+const site = resolve(project, 'generated-content/site');
+mkdirSync(site, { recursive: true });
+writeFileSync(resolve(site, 'workspace.html'), JSON.stringify(metadata, null, 2) + home.slice(separator));

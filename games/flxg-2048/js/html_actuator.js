@@ -1,10 +1,10 @@
 ﻿function HTMLActuator() {
-  this.tileContainer    = document.querySelector(".tile-container");
-  this.gridContainer    = document.querySelector(".grid-container");
-  this.scoreContainer   = document.querySelector(".score-container");
-  this.bestContainer    = document.querySelector(".best-container");
-  this.messageContainer = document.querySelector(".game-message");
-  this.sharingContainer = document.querySelector(".score-sharing");
+  this.tileContainer    = StackPage.querySelector(".tile-container");
+  this.gridContainer    = StackPage.querySelector(".grid-container");
+  this.scoreContainer   = StackPage.querySelector(".score-container");
+  this.bestContainer    = StackPage.querySelector(".best-container");
+  this.messageContainer = StackPage.querySelector(".game-message");
+  this.sharingContainer = StackPage.querySelector(".score-sharing");
   this.rootElement      = document.documentElement;
   this.gridSize         = 0;
 
@@ -242,7 +242,7 @@ HTMLActuator.prototype.message = function (won) {
 
   this.clearContainer(this.sharingContainer);
   this.sharingContainer.appendChild(this.scoreTweetButton());
-  twttr.widgets.load();
+  window.twttr?.widgets?.load?.();
 };
 
 HTMLActuator.prototype.clearMessage = function () {

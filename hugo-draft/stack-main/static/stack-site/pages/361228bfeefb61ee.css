@@ -1,0 +1,3 @@
+.stack-app{font-family:var(--base-font-family);color:inherit;background:var(--card-background)}.stack-app h1,
+.stack-app h2,
+.stack-app h3{line-height:1.4}.stack-app h2{margin-top:2.6em}.stack-app a{color:inherit}.stack-app pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--card-background);padding:1em}.stack-app article{border-bottom:1px solid var(--card-separator-color);padding:3em 0}.stack-app summary{cursor:pointer}.stack-app p{overflow-wrap:anywhere}.stack-app nav a{display:block}@media print{.stack-app article{break-before:page}.stack-app pre{font-size:10pt}.stack-app{}.stack-app button{display:none}}

@@ -1,6 +1,0 @@
-diff --git a/tools/random-number/index.html b/tools/random-number/index.html
---- a/tools/random-number/index.html
-+++ b/tools/random-number/index.html
-@@ -232 +232 @@
--<body>
-+<body class="lab-page">

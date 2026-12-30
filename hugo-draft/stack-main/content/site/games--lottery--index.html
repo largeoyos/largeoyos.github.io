@@ -1,0 +1,472 @@
+{
+  "title": "🎰 幸运转盘",
+  "url": "/games/lottery/index.html",
+  "layout": "application",
+  "sourcePath": "games/lottery/index.html",
+  "sourceHead": "<link rel=\"stylesheet\" href=\"../../css/style.css\">",
+  "sourceStyles": "stack-site/pages/b9b21e883f874add.css",
+  "sourceKind": "games",
+  "sourceBodyClass": "",
+  "embeddedWidget": false,
+  "build": {
+    "list": "never"
+  }
+}
+
+<div class="source-document " >
+
+
+
+<header>
+    <h1>🎰 幸运转盘</h1>
+    <p>试试手气 — 每日一次抽奖机会</p>
+</header>
+
+<div class="container">
+    <div class="lottery-wrapper">
+
+        <div class="wheel-container">
+            <div class="wheel-pointer"></div>
+            <canvas id="wheelCanvas" class="wheel-canvas" width="500" height="500"></canvas>
+        </div>
+
+        <button id="spinBtn" class="spin-btn">🎯 抽 奖</button>
+
+        <div id="resultBox" class="result-box">
+            <span>点击上方按钮试试手气</span>
+        </div>
+
+        <div class="env-panel">
+            <div class="env-title">
+                ⚙️ 奖池配置 <code>env / api</code>
+                <span style="margin-left:auto;font-size:1.2rem">GET /api/draw</span>
+            </div>
+            <div class="env-row">
+                <span class="env-key">GRAND_PRIZE_REMAINING</span>
+                <span class="env-val" id="envGrand">10</span>
+            </div>
+            <div class="env-row">
+                <span class="env-key">SMALL_PRIZE_REMAINING</span>
+                <span class="env-val" id="envSmall">50</span>
+            </div>
+            <div class="env-row">
+                <span class="env-key">GRAND_PRIZE_RATE</span>
+                <span class="env-val">1%</span>
+            </div>
+            <div class="env-row">
+                <span class="env-key">SMALL_PRIZE_RATE</span>
+                <span class="env-val">10%</span>
+            </div>
+            <div class="env-row">
+                <span class="env-key">DRAW_STATUS (localStorage)</span>
+                <span class="env-val" id="envDrawStatus">等待抽奖</span>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+
+
+<script>
+(function() {
+    'use strict';
+
+    // ===== 环境变量 (模拟) =====
+    const ENV = {
+        GRAND_PRIZE_REMAINING: parseInt(localStorage.getItem('lottery_env_grand')) || 10,
+        SMALL_PRIZE_REMAINING: parseInt(localStorage.getItem('lottery_env_small')) || 50,
+    };
+
+    // ===== 奖池配置 =====
+    const PRIZES = [
+        { id: 'grand', label: '🏆 大奖', desc: '一等奖 · 欧皇附体！', probability: 0.01 },
+        { id: 'small', label: '🎁 小奖', desc: '二等奖 · 运气不错！', probability: 0.10 },
+        { id: 'none', label: '😅 谢谢参与', desc: '明天再来试试吧', probability: 0.89 },
+    ];
+
+    // 转盘扇区 (8 等分)
+    const SECTORS = [
+        { prize: 'grand', label: '🏆 大奖', color: '#e74c3c', light: '#ff7675' },
+        { prize: 'small', label: '🎁 小奖', color: '#0984e3', light: '#74b9ff' },
+        { prize: 'none', label: '谢谢参与', color: '#b2bec3', light: '#dfe6e9' },
+        { prize: 'small', label: '🎁 小奖', color: '#00b894', light: '#55efc4' },
+        { prize: 'none', label: '谢谢参与', color: '#b2bec3', light: '#dfe6e9' },
+        { prize: 'small', label: '🎁 小奖', color: '#fdcb6e', light: '#ffeaa7' },
+        { prize: 'none', label: '谢谢参与', color: '#b2bec3', light: '#dfe6e9' },
+        { prize: 'none', label: '谢谢参与', color: '#636e72', light: '#b2bec3' },
+    ];
+
+    const SECTOR_COUNT = SECTORS.length;
+    const SECTOR_ANGLE = (2 * Math.PI) / SECTOR_COUNT;
+
+    // ===== DOM refs =====
+    const canvas = StackPage.getElementById('wheelCanvas');
+    const ctx = canvas.getContext('2d');
+    const spinBtn = StackPage.getElementById('spinBtn');
+    const resultBox = StackPage.getElementById('resultBox');
+    const envGrand = StackPage.getElementById('envGrand');
+    const envSmall = StackPage.getElementById('envSmall');
+    const envDrawStatus = StackPage.getElementById('envDrawStatus');
+
+    // ===== State =====
+    let isSpinning = false;
+    let currentRotation = 0; // radians
+    let animationId = null;
+
+    // ===== 抽奖 API (模拟 /api/draw) =====
+    function apiDraw() {
+        return new Promise((resolve) => {
+            // 模拟网络延迟
+            setTimeout(() => {
+                // 防作弊: 检查 localStorage
+                if (localStorage.getItem('lottery_drawn') === 'true') {
+                    resolve({ status: 'already_drawn', message: '已参加', prize: null });
+                    return;
+                }
+
+                // 概率计算
+                const rand = Math.random();
+                let prize;
+                if (rand < PRIZES[0].probability) {
+                    prize = PRIZES[0];
+                } else if (rand < PRIZES[0].probability + PRIZES[1].probability) {
+                    prize = PRIZES[1];
+                } else {
+                    prize = PRIZES[2];
+                }
+
+                // 更新环境变量 (奖池库存)
+                if (prize.id === 'grand' && ENV.GRAND_PRIZE_REMAINING > 0) {
+                    ENV.GRAND_PRIZE_REMAINING--;
+                    localStorage.setItem('lottery_env_grand', ENV.GRAND_PRIZE_REMAINING);
+                }
+                if (prize.id === 'small' && ENV.SMALL_PRIZE_REMAINING > 0) {
+                    ENV.SMALL_PRIZE_REMAINING--;
+                    localStorage.setItem('lottery_env_small', ENV.SMALL_PRIZE_REMAINING);
+                }
+
+                // 标记已抽
+                localStorage.setItem('lottery_drawn', 'true');
+
+                resolve({ status: 'ok', prize: prize });
+            }, 400);
+        });
+    }
+
+    // ===== Canvas 绘制转盘 =====
+    function drawWheel(rotation) {
+        const w = canvas.width;
+        const h = canvas.height;
+        const cx = w / 2;
+        const cy = h / 2;
+        const radius = Math.min(cx, cy) - 10;
+
+        ctx.clearRect(0, 0, w, h);
+
+        // 绘制每个扇区
+        for (let i = 0; i < SECTOR_COUNT; i++) {
+            const startAngle = rotation + i * SECTOR_ANGLE;
+            const endAngle = startAngle + SECTOR_ANGLE;
+            const sector = SECTORS[i];
+
+            // 扇区填充
+            ctx.beginPath();
+            ctx.moveTo(cx, cy);
+            ctx.arc(cx, cy, radius, startAngle, endAngle);
+            ctx.closePath();
+
+            ctx.fillStyle = sector.color;
+            ctx.fill();
+
+            // 边框
+            ctx.strokeStyle = '#fff';
+            ctx.lineWidth = 2;
+            ctx.stroke();
+
+            // 文字 (沿半径方向)
+            const midAngle = startAngle + SECTOR_ANGLE / 2;
+            const textRadius = radius * 0.62;
+
+            ctx.save();
+            ctx.translate(cx + Math.cos(midAngle) * textRadius, cy + Math.sin(midAngle) * textRadius);
+            ctx.rotate(midAngle + Math.PI / 2);
+
+            ctx.fillStyle = '#fff';
+            ctx.font = 'bold 16px "Segoe UI", system-ui, sans-serif';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+
+            const lines = sector.label.split(' ');
+            lines.forEach((line, idx) => {
+                const yOffset = (idx - (lines.length - 1) / 2) * 20;
+                ctx.fillText(line, 0, yOffset);
+            });
+
+            ctx.restore();
+        }
+
+        // 中心圆装饰
+        ctx.beginPath();
+        ctx.arc(cx, cy, 28, 0, 2 * Math.PI);
+        ctx.fillStyle = '#1e272e';
+        ctx.fill();
+        ctx.strokeStyle = '#f1c40f';
+        ctx.lineWidth = 3;
+        ctx.stroke();
+
+        ctx.fillStyle = '#f1c40f';
+        ctx.font = 'bold 14px sans-serif';
+        ctx.textAlign = 'center';
+        ctx.textBaseline = 'middle';
+        ctx.fillText('GO', cx, cy);
+    }
+
+    // ===== 转盘旋转动画 =====
+    function spinWheel(targetSectorIndex) {
+        if (isSpinning) return;
+        isSpinning = true;
+        spinBtn.disabled = true;
+        canvas.classList.add('spinning');
+
+        // 计算目标角度: 扇区中心对准指针 (顶部 = -PI/2)
+        const sectorCenter = (targetSectorIndex + 0.5) * SECTOR_ANGLE;
+        // 需要旋转到 sectorCenter 对准顶部 (-PI/2)
+        // 当前旋转 currentRotation, 目标使 (currentRotation + delta + sectorCenter) % 2PI = -PI/2
+        // delta = -PI/2 - sectorCenter - currentRotation + N * 2PI
+        const targetDelta = -Math.PI / 2 - sectorCenter - currentRotation;
+        // 加上 5-8 圈完整旋转, 确保正向旋转
+        const fullSpins = 6 * 2 * Math.PI;
+        const totalRotation = targetDelta + fullSpins;
+
+        const startRotation = currentRotation;
+        const endRotation = startRotation + totalRotation;
+        const duration = 3500; // ms
+        const startTime = performance.now();
+
+        function easeOutCubic(t) {
+            return 1 - Math.pow(1 - t, 3);
+        }
+
+        function animate(now) {
+            const elapsed = now - startTime;
+            const progress = Math.min(elapsed / duration, 1);
+            const eased = easeOutCubic(progress);
+
+            currentRotation = startRotation + totalRotation * eased;
+            drawWheel(currentRotation);
+
+            if (progress < 1) {
+                animationId = requestAnimationFrame(animate);
+            } else {
+                // 动画完成
+                currentRotation = endRotation;
+                drawWheel(currentRotation);
+                isSpinning = false;
+                canvas.classList.remove('spinning');
+                spinBtn.disabled = false;
+                spinBtn.textContent = '🎯 抽 奖';
+
+                // 触发结果展示
+                showResult();
+            }
+        }
+
+        animationId = requestAnimationFrame(animate);
+    }
+
+    // ===== 结果展示 =====
+    let pendingResult = null;
+
+    function showResult() {
+        if (!pendingResult) return;
+        const { status, prize, message } = pendingResult;
+
+        resultBox.className = 'result-box';
+        resultBox.classList.add('pop-in');
+
+        if (status === 'already_drawn') {
+            resultBox.classList.add('is-already');
+            resultBox.innerHTML = `
+                <div class="result-icon">⛔</div>
+                <div class="result-text">${message}</div>
+                <div class="result-sub">每日仅限一次抽奖机会</div>
+            `;
+            envDrawStatus.textContent = '已完成';
+            updateEnvDisplay();
+            return;
+        }
+
+        if (prize.id === 'grand') {
+            resultBox.classList.add('has-result', 'is-grand');
+            resultBox.innerHTML = `
+                <div class="result-icon">🏆</div>
+                <div class="result-text" style="color:#e67e22;">🎉 恭喜中得大奖！</div>
+                <div class="result-sub">${prize.desc} · 运气爆棚！</div>
+            `;
+            envDrawStatus.textContent = '已完成 (大奖!)';
+            // 撒花特效
+            createConfetti();
+        } else if (prize.id === 'small') {
+            resultBox.classList.add('has-result');
+            resultBox.innerHTML = `
+                <div class="result-icon">🎁</div>
+                <div class="result-text" style="color:#0984e3;">中奖啦！${prize.label}</div>
+                <div class="result-sub">${prize.desc}</div>
+            `;
+            envDrawStatus.textContent = '已完成 (小奖)';
+        } else {
+            resultBox.classList.add('has-result');
+            resultBox.innerHTML = `
+                <div class="result-icon">😅</div>
+                <div class="result-text" style="color:#636e72;">${prize.label}</div>
+                <div class="result-sub">${prize.desc}</div>
+            `;
+            envDrawStatus.textContent = '已完成';
+        }
+
+        updateEnvDisplay();
+        pendingResult = null;
+    }
+
+    // ===== 更新环境变量显示 =====
+    function updateEnvDisplay() {
+        envGrand.textContent = ENV.GRAND_PRIZE_REMAINING;
+        envSmall.textContent = ENV.SMALL_PRIZE_REMAINING;
+
+        if (ENV.GRAND_PRIZE_REMAINING <= 0) envGrand.className = 'env-val empty';
+        if (ENV.SMALL_PRIZE_REMAINING <= 0) envSmall.className = 'env-val empty';
+    }
+
+    // ===== 简易撒花效果 =====
+    function createConfetti() {
+        const colors = ['#e74c3c', '#f1c40f', '#2ecc71', '#3498db', '#e67e22', '#9b59b6', '#1abc9c'];
+        const container = StackPage.querySelector('.lottery-wrapper');
+        const rect = container.getBoundingClientRect();
+
+        for (let i = 0; i < 60; i++) {
+            const el = document.createElement('div');
+            const size = 6 + Math.random() * 8;
+            const color = colors[Math.floor(Math.random() * colors.length)];
+            const startX = rect.width / 2;
+            const startY = rect.height / 3;
+
+            el.style.cssText = `
+                position: fixed;
+                width: ${size}px;
+                height: ${size * 0.6}px;
+                background: ${color};
+                border-radius: 2px;
+                pointer-events: none;
+                z-index: 9999;
+                left: ${rect.left + startX}px;
+                top: ${rect.top + startY}px;
+                opacity: 1;
+            `;
+            document.body.appendChild(el);
+
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 0.8;
+            const velocity = 300 + Math.random() * 400;
+            const vx = Math.cos(angle) * velocity;
+            const vy = Math.sin(angle) * velocity;
+            const rotation = Math.random() * 720;
+            const gravity = 600;
+            const startTime = performance.now();
+            const duration = 1200 + Math.random() * 800;
+
+            function animateConfetti(now) {
+                const elapsed = now - startTime;
+                const t = elapsed / 1000;
+                if (elapsed > duration) {
+                    el.remove();
+                    return;
+                }
+                const x = vx * t;
+                const y = vy * t + 0.5 * gravity * t * t;
+                const r = rotation * t;
+                const opacity = 1 - (elapsed / duration);
+                el.style.transform = `translate(${x}px, ${y}px) rotate(${r}deg)`;
+                el.style.opacity = opacity;
+                requestAnimationFrame(animateConfetti);
+            }
+            requestAnimationFrame(animateConfetti);
+        }
+    }
+
+    // ===== 主抽奖流程 =====
+    async function handleDraw() {
+        if (isSpinning) return;
+
+        // 检查是否已抽
+        if (localStorage.getItem('lottery_drawn') === 'true') {
+            resultBox.className = 'result-box is-already pop-in';
+            resultBox.innerHTML = `
+                <div class="result-icon">⛔</div>
+                <div class="result-text">已参加</div>
+                <div class="result-sub">每日仅限一次抽奖机会</div>
+            `;
+            envDrawStatus.textContent = '已完成';
+            return;
+        }
+
+        // 调用 API 获取结果 (预确定)
+        spinBtn.disabled = true;
+        spinBtn.textContent = '🎰 开奖中...';
+
+        try {
+            const res = await apiDraw();
+            const { prize } = res;
+
+            // 找到对应的扇区索引
+            let sectorIndex;
+            if (prize.id === 'grand') {
+                sectorIndex = 0;
+            } else if (prize.id === 'small') {
+                // 从小奖扇区中随机选一个
+                const smallSectors = [1, 3, 5];
+                sectorIndex = smallSectors[Math.floor(Math.random() * smallSectors.length)];
+            } else {
+                const noneSectors = [2, 4, 6, 7];
+                sectorIndex = noneSectors[Math.floor(Math.random() * noneSectors.length)];
+            }
+
+            pendingResult = res;
+            spinWheel(sectorIndex);
+        } catch (e) {
+            spinBtn.disabled = false;
+            spinBtn.textContent = '🎯 抽 奖';
+            resultBox.className = 'result-box';
+            resultBox.innerHTML = `<span style="color:#e74c3c;">出错了，请重试</span>`;
+        }
+    }
+
+    // ===== 初始化 =====
+    function init() {
+        drawWheel(0);
+        updateEnvDisplay();
+
+        // 如果已经抽过, 显示状态
+        if (localStorage.getItem('lottery_drawn') === 'true') {
+            envDrawStatus.textContent = '已完成';
+        }
+
+        // Canvas 尺寸自适应
+        function resizeCanvas() {
+            const container = canvas.parentElement;
+            const maxW = Math.min(container.clientWidth, 400);
+            canvas.style.width = maxW + 'px';
+            canvas.style.height = maxW + 'px';
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        // 绑定事件
+        spinBtn.addEventListener('click', handleDraw);
+    }
+
+    init();
+})();
+</script>
+
+
+</div>

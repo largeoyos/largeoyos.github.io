@@ -4,19 +4,19 @@ let storage;
 try{storage=window.localStorage;}catch{storage={getItem(){throw Error('本地存储被禁用');},setItem(){throw Error('本地存储被禁用');}};}
 const loaded=S.load(storage);let state=loaded.state;
 let toastTimer,saveTimer,copyIndex=0;const copies=new Map();
-const main=document.querySelector('#main');
+const main=StackPage.querySelector('#main');
 const esc=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const link=l=>`#lesson/${l.id}`;
 const dateToday=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;};
-function warn(message){const el=document.querySelector('#storageWarning');el.textContent=message;el.hidden=!message;}
-function toast(message){const el=document.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3500);}
-function persist(){clearTimeout(saveTimer);const result=S.save(storage,state);document.querySelector('#saveStatus').textContent=result.ok?'已保存 '+new Date().toLocaleTimeString('zh-CN'):'保存失败，请导出备份';if(!result.ok)warn(result.message);return result.ok;}
+function warn(message){const el=StackPage.querySelector('#storageWarning');el.textContent=message;el.hidden=!message;}
+function toast(message){const el=StackPage.querySelector('#toast');el.textContent=message;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3500);}
+function persist(){clearTimeout(saveTimer);const result=S.save(storage,state);StackPage.querySelector('#saveStatus').textContent=result.ok?'已保存 '+new Date().toLocaleTimeString('zh-CN'):'保存失败，请导出备份';if(!result.ok)warn(result.message);return result.ok;}
 function scheduleSave(){clearTimeout(saveTimer);saveTimer=setTimeout(persist,300);}
-function applyTheme(){document.body.classList.toggle('dark',state.theme==='dark');document.querySelector('#themeButton').textContent=state.theme==='dark'?'浅色':'深色';document.querySelector('#themeButton').setAttribute('aria-label',state.theme==='dark'?'切换浅色模式':'切换深色模式');}
+function applyTheme(){document.body.classList.toggle('dark',state.theme==='dark');StackPage.querySelector('#themeButton').textContent=state.theme==='dark'?'浅色':'深色';StackPage.querySelector('#themeButton').setAttribute('aria-label',state.theme==='dark'?'切换浅色模式':'切换深色模式');}
 function codeBlock(code,command=false){const id=String(++copyIndex);copies.set(id,code);return `<div class="code-wrap ${command?'command':''}"><button data-copy="${id}" aria-label="复制这段代码">复制</button><pre><code>${esc(code)}</code></pre></div>`;}
 function disclosure(title,body){return `<details class="disclosure"><summary>${title}</summary>${body}</details>`;}
 function download(name){return `<a href="downloads/${encodeURIComponent(name)}" download>${esc(name)}</a>`;}
-function renderNav(){const current=location.hash.split('/')[1];document.querySelector('#courseNav').innerHTML=C.weeks.map(w=>{
+function renderNav(){const current=location.hash.split('/')[1];StackPage.querySelector('#courseNav').innerHTML=C.weeks.map(w=>{
  const lessons=C.lessons.filter(l=>l.week===w.number);const done=lessons.filter(l=>state.lessons[l.id].status==='done').length;
  return `<details ${lessons.some(l=>l.id===current)||(!current&&w.number===1)?'open':''}><summary>第 ${w.number} 周 · ${esc(w.title)} <small>${done}/3</small></summary>${lessons.map(l=>`<a class="lesson-link ${state.lessons[l.id].status==='done'?'done':''}" href="${link(l)}" ${l.id===current?'aria-current="page"':''}><span>${l.id}</span><span>${esc(l.title)}</span></a>`).join('')}</details>`;
  }).join('');}
@@ -57,10 +57,10 @@ function lessonPage(l){
 }
 function library(){return `<h1>资料库</h1><p class="intro">每课只选一至两项必读。先读指定小节，遇到具体问题再向外扩展。</p><div class="filters"><input type="search" id="resourceSearch" placeholder="搜索主题、作者或章节" aria-label="搜索资料"><select id="resourceWeek" aria-label="按周筛选"><option value="">全部课程</option>${C.weeks.map(w=>`<option value="${w.number}">第 ${w.number} 周</option>`).join('')}</select><select id="resourceLanguage" aria-label="语言"><option value="">全部语言</option><option>中文</option><option>英文</option></select><select id="resourceType" aria-label="必读或选读"><option value="">必读与选读</option><option value="required">必读</option><option value="optional">选读</option></select><select id="resourceTopic" aria-label="主题"><option value="">全部主题</option>${[...new Set(C.lessons.flatMap(l=>l.tags))].map(t=>`<option>${t}</option>`).join('')}</select></div><p id="resourceCount" class="muted" aria-live="polite"></p><div id="resourceResults"></div>`;}
 function filterResources(){
- const text=document.querySelector('#resourceSearch').value.trim().toLowerCase(),week=document.querySelector('#resourceWeek').value,language=document.querySelector('#resourceLanguage').value,type=document.querySelector('#resourceType').value,topic=document.querySelector('#resourceTopic').value;
+ const text=StackPage.querySelector('#resourceSearch').value.trim().toLowerCase(),week=StackPage.querySelector('#resourceWeek').value,language=StackPage.querySelector('#resourceLanguage').value,type=StackPage.querySelector('#resourceType').value,topic=StackPage.querySelector('#resourceTopic').value;
  const rows=C.resources.map(r=>{const uses=C.lessons.flatMap(l=>[...l.reading.map(x=>({...x,kind:'required'})),{...l.supplement,kind:'optional'}].filter(x=>x.resource===r.id&&(!week||l.week===Number(week))&&(!topic||l.tags.includes(topic))&&(!type||x.kind===type)).map(x=>({l,...x})));return{r,uses};}).filter(({r,uses})=>uses.length&&(!language||r.language===language)&&(!text||(r.title+r.author+uses.map(u=>u.section+u.l.title).join('')).toLowerCase().includes(text)));
- document.querySelector('#resourceCount').textContent=`${rows.length} 项资料；每项注明对应课程及阅读范围。`;
- document.querySelector('#resourceResults').innerHTML=rows.length?rows.map(({r,uses})=>`<article class="resource-item"><h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3><p>${esc(r.author)} · ${r.language} · ${r.level} · 链接核验 ${r.checked}</p>${uses.map(u=>`<p><span class="badge">${u.kind==='required'?'必读':'选读'}</span><a href="${link(u.l)}">${u.l.id}</a> ${esc(u.section)} · ${u.minutes} 分钟</p>`).join('')}</article>`).join(''):'<p class="empty">没有匹配资料。试试减少筛选条件或换一个关键词。</p>';
+ StackPage.querySelector('#resourceCount').textContent=`${rows.length} 项资料；每项注明对应课程及阅读范围。`;
+ StackPage.querySelector('#resourceResults').innerHTML=rows.length?rows.map(({r,uses})=>`<article class="resource-item"><h3><a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.title)}</a></h3><p>${esc(r.author)} · ${r.language} · ${r.level} · 链接核验 ${r.checked}</p>${uses.map(u=>`<p><span class="badge">${u.kind==='required'?'必读':'选读'}</span><a href="${link(u.l)}">${u.l.id}</a> ${esc(u.section)} · ${u.minutes} 分钟</p>`).join('')}</article>`).join(''):'<p class="empty">没有匹配资料。试试减少筛选条件或换一个关键词。</p>';
 }
 function markdown(text){let inCode=false,buffer=[],html=[];const inline=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>');for(const line of text.split('\n')){if(line.startsWith('```')){if(inCode){html.push(codeBlock(buffer.join('\n'),true));buffer=[];}inCode=!inCode;continue;}if(inCode){buffer.push(line);continue;}if(line.startsWith('### '))html.push('<h3>'+inline(line.slice(4))+'</h3>');else if(line.startsWith('## '))html.push('<h2>'+inline(line.slice(3))+'</h2>');else if(line.startsWith('# '))html.push('<h2>'+inline(line.slice(2))+'</h2>');else if(line.trim())html.push('<p>'+inline(line)+'</p>');}return html.join('');}
 function lab(){return `<h1>实验台</h1><p class="intro">正文可离线学，代码在本机执行。Windows 完成基础训练，WSL 独立环境负责 CompressAI 真实码流。</p><h2>教学文件与练习包</h2><ul class="download-list"><li>${download('课程练习与答案.zip')}：36 份练习、36 份答案、共享工具和指南。</li><li>${download('完整教案.md')}：全部讲解、代码、问答与资料定位。</li><li>${download('资料索引.md')} · ${download('运行指南.md')}</li><li><a href="downloads/完整教案.html" target="_blank" rel="noopener">完整打印版</a>：在浏览器中打印或保存为 PDF。</li></ul>
@@ -73,19 +73,19 @@ function glossary(){return `<h1>术语与概念演示</h1><p class="intro">先�
  <section class="demo"><h2>量化：改变步长，看误差</h2><label>量化步长 Δ<input type="range" min="0.05" max="1" step="0.05" value="0.25" id="quantStep" data-demo></label><p id="quantOutput" class="demo-output" aria-live="polite"></p><p class="muted">固定 y=0.37；使用 ties-to-even，与本课 PyTorch round 的半整数规则一致。本示例不含截断。</p></section>
  <section class="demo"><h2>率失真：不同曲线可能交叉</h2><label>观察工作点<input type="range" min="0" max="3" step="1" value="1" id="rdPoint" data-demo></label><svg id="rdDemo" viewBox="0 0 580 290" role="img" aria-label="示意 RD 曲线，非实测数据"></svg><p id="rdOutput" aria-live="polite"></p><p class="muted">横轴 bpp，纵轴 PSNR。A、B 全部是教学示意值，不能用于评价任何真实模型。</p></section>
  <h2>常用术语</h2>${C.glossary.map(([en,zh,meaning,id])=>`<section class="glossary-row"><strong>${esc(en)}<br><small>${esc(zh)}</small></strong><p>${esc(meaning)} <a href="#lesson/${id}">回到 ${id}</a></p></section>`).join('')}`;}
-function demos(){const get=id=>Math.max(1,Math.min(2048,Number(document.querySelector('#shape-'+id).value)||1));const n=get('n'),c=get('c'),h=get('h'),w=get('w');document.querySelector('#shapeOutput').textContent=`NCHW = [${n}, ${c}, ${h}, ${w}] → 每批 ${n*c*h*w} 个值 → float32 数据约 ${(n*c*h*w*4/1024).toFixed(1)} KiB（不含对象开销）`;
- const step=Number(document.querySelector('#quantStep').value),x=.37/step,base=Math.floor(x),q=Math.abs(x-base-.5)<1e-10?(base%2===0?base:base+1):Math.round(x);document.querySelector('#quantOutput').textContent=`Δ=${step.toFixed(2)}；q=${q}；重建=${(q*step).toFixed(3)}；误差=${Math.abs(.37-q*step).toFixed(3)} ≤ ${(step/2).toFixed(3)}`;
- const a=[28,31,33,34],b=[27,30,33.5,35],bp=[.15,.3,.5,.8],sel=Number(document.querySelector('#rdPoint').value);const sx=x=>60+x*550,sy=y=>250-(y-25)*20;
- document.querySelector('#rdDemo').innerHTML=`<path d="M60 30V250H535" stroke="currentColor" fill="none"/><text x="16" y="22">PSNR</text><text x="482" y="280">bpp</text><text x="320" y="25">教学示意 · 非实测</text>${[26,30,34].map(y=>`<text x="22" y="${sy(y)}">${y}</text>`).join('')}${bp.map(x=>`<text x="${sx(x)-10}" y="270">${x}</text>`).join('')}${[[a,'var(--accent)','A'],[b,'var(--blue)','B']].map(([v,color,label],j)=>`<polyline points="${v.map((y,i)=>`${sx(bp[i])},${sy(y)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2"/><circle cx="${sx(bp[sel])}" cy="${sy(v[sel])}" r="6" fill="${color}"/><text x="65" y="${30+j*20}" style="fill:${color}">${label}</text>`).join('')}`;
- document.querySelector('#rdOutput').textContent=`在 ${bp[sel]} bpp 的示意点：A=${a[sel]} dB，B=${b[sel]} dB。优势随工作区间改变。`;
+function demos(){const get=id=>Math.max(1,Math.min(2048,Number(StackPage.querySelector('#shape-'+id).value)||1));const n=get('n'),c=get('c'),h=get('h'),w=get('w');StackPage.querySelector('#shapeOutput').textContent=`NCHW = [${n}, ${c}, ${h}, ${w}] → 每批 ${n*c*h*w} 个值 → float32 数据约 ${(n*c*h*w*4/1024).toFixed(1)} KiB（不含对象开销）`;
+ const step=Number(StackPage.querySelector('#quantStep').value),x=.37/step,base=Math.floor(x),q=Math.abs(x-base-.5)<1e-10?(base%2===0?base:base+1):Math.round(x);StackPage.querySelector('#quantOutput').textContent=`Δ=${step.toFixed(2)}；q=${q}；重建=${(q*step).toFixed(3)}；误差=${Math.abs(.37-q*step).toFixed(3)} ≤ ${(step/2).toFixed(3)}`;
+ const a=[28,31,33,34],b=[27,30,33.5,35],bp=[.15,.3,.5,.8],sel=Number(StackPage.querySelector('#rdPoint').value);const sx=x=>60+x*550,sy=y=>250-(y-25)*20;
+ StackPage.querySelector('#rdDemo').innerHTML=`<path d="M60 30V250H535" stroke="currentColor" fill="none"/><text x="16" y="22">PSNR</text><text x="482" y="280">bpp</text><text x="320" y="25">教学示意 · 非实测</text>${[26,30,34].map(y=>`<text x="22" y="${sy(y)}">${y}</text>`).join('')}${bp.map(x=>`<text x="${sx(x)-10}" y="270">${x}</text>`).join('')}${[[a,'var(--accent)','A'],[b,'var(--blue)','B']].map(([v,color,label],j)=>`<polyline points="${v.map((y,i)=>`${sx(bp[i])},${sy(y)}`).join(' ')}" fill="none" stroke="${color}" stroke-width="2"/><circle cx="${sx(bp[sel])}" cy="${sy(v[sel])}" r="6" fill="${color}"/><text x="65" y="${30+j*20}" style="fill:${color}">${label}</text>`).join('')}`;
+ StackPage.querySelector('#rdOutput').textContent=`在 ${bp[sel]} bpp 的示意点：A=${a[sel]} dB，B=${b[sel]} dB。优势随工作区间改变。`;
 }
 function archive(){return `<div class="archive"><h1>学习档案</h1><p>八周旧计划的任务编号与新课程不同，因此只归档，不按位置继承完成状态。原 localStorage 键保持不变；更换浏览器或访问地址时，请使用备份恢复。</p><p><a href="legacy-v1/index.html" target="_blank" rel="noopener">打开保留的旧版页面</a></p>${state.legacy?`<button id="exportLegacy">${state.legacy.unreadableCurrentBackup?'导出无法读取的新版原始记录':'导出旧版原始记录'}</button><pre>${esc(JSON.stringify(state.legacy,null,2))}</pre>`:'<p class="empty">当前浏览器没有检测到旧版数据。如果旧记录在别的浏览器中，先在那里导出备份，再用页顶“恢复”导入。</p>'}</div>`;}
 function render(){copies.clear();copyIndex=0;const parts=(location.hash||'#home').slice(1).split('/');const view=parts[0];const l=C.lessons.find(l=>l.id===parts[1]);
  main.innerHTML=rViews.includes(view)?renderResearch(view,parts[1]):view==='lesson'?(l?lessonPage(l):'<h1>未找到课程</h1><p><a href="#home">返回学习路线</a></p>'):({home,library,lab,notes,glossary,archive}[view]||home)();
- document.title=(view==='lesson'&&l?l.id+' '+l.title:'从张量到码流')+' · 见习前哨';renderNav();document.querySelector('#mobileContents > summary').textContent='十二周课程目录';if(rViews.includes(view)){setupResearch(view,parts);document.title=(view==='chapter'?(R.chapters.find(c=>c.id===parts[1])?.title||'研究章节'):view==='seminar'?'第三次组会 · VIDAR':'研究地图')+' · 见习前哨';}
- document.querySelectorAll('.masthead nav a').forEach(a=>{if(a.hash===`#${view}`||(view==='lesson'&&a.hash==='#home')||(rViews.includes(view)&&a.hash==='#research'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+ document.title=(view==='lesson'&&l?l.id+' '+l.title:'从张量到码流')+' · 见习前哨';renderNav();StackPage.querySelector('#mobileContents > summary').textContent='十二周课程目录';if(rViews.includes(view)){setupResearch(view,parts);document.title=(view==='chapter'?(R.chapters.find(c=>c.id===parts[1])?.title||'研究章节'):view==='seminar'?'第三次组会 · VIDAR':'研究地图')+' · 见习前哨';}
+ StackPage.querySelectorAll('.masthead nav a').forEach(a=>{if(a.hash===`#${view}`||(view==='lesson'&&a.hash==='#home')||(rViews.includes(view)&&a.hash==='#research'))a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  if(view==='library')filterResources();if(view==='glossary')demos();
- if(parts[2]){requestAnimationFrame(()=>document.getElementById(parts[2])?.scrollIntoView());}else{window.scrollTo(0,0);main.focus({preventScroll:true});}
+ if(parts[2]){requestAnimationFrame(()=>StackPage.getElementById(parts[2])?.scrollIntoView());}else{window.scrollTo(0,0);main.focus({preventScroll:true});}
 }
 function blobDownload(text,name,type='text/plain;charset=utf-8'){const url=URL.createObjectURL(new Blob([text],{type}));const a=document.createElement('a');a.href=url;a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);}
 function exportBackup(){persist();blobDownload(JSON.stringify({version:2,exportedAt:new Date().toISOString(),state},null,2),`见习前哨-学习备份-${dateToday()}.json`,'application/json');toast('备份已导出');}
@@ -99,7 +99,7 @@ document.addEventListener('click',async e=>{
  if(e.target.closest('.skip')){e.preventDefault();main.focus();main.scrollIntoView();return;}
  const copy=e.target.closest('[data-copy]');if(copy){const text=copies.get(copy.dataset.copy)||'';try{if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(text);else throw Error('clipboard unavailable');toast('已复制');}catch{const t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();const ok=document.execCommand('copy');t.remove();toast(ok?'已复制':'自动复制不可用，请选中代码复制');}return;}
  const script=e.target.closest('[data-script]');if(script){const l=C.lessons.find(l=>l.id===script.dataset.script);const code=script.dataset.kind==='starter'?l.starter:`from pathlib import Path\nimport sys\nsys.path.insert(0,str(Path(__file__).resolve().parents[1]))\nfrom course_lab import *\n\n${l.code}\n\nif __name__ == '__main__':\n    lesson${String(l.number).padStart(2,'0')}()\n`;blobDownload(code,l.id+'.py');toast('请放入练习包对应的 exercises 或 answers 目录');return;}
- if(e.target.closest('[data-print]')){document.querySelectorAll('main details').forEach(d=>d.open=true);window.print();}
+ if(e.target.closest('[data-print]')){StackPage.querySelectorAll('main details').forEach(d=>d.open=true);window.print();}
  if(e.target.id==='addMeeting'){state.meetings.unshift({id:globalThis.crypto?.randomUUID?.()||String(Date.now()),date:dateToday(),title:'',lesson:'',terms:'',body:''});persist();render();}
  if(e.target.id==='exportLegacy'){const unreadable=state.legacy?.unreadableCurrentBackup;blobDownload(unreadable||JSON.stringify({version:1,state:state.legacy},null,2),unreadable?'无法读取的新版原始记录.json':'旧版学习记录.json','application/json');}
  if(e.target.id==='exportNotes'){const text=['# 学习笔记',...C.lessons.filter(l=>state.lessons[l.id].note).map(l=>`## ${l.id} ${l.title}\n\n${state.lessons[l.id].note}`),...state.meetings.map(m=>`## ${m.date} ${m.title}\n\n关联课程：${m.lesson}\n术语：${m.terms}\n\n${m.body}`)].join('\n\n');blobDownload(text,'学习与组会笔记.md');}
@@ -115,13 +115,13 @@ document.addEventListener('change',e=>{
  if(e.target.id==='lessonStatus'){const id=e.target.dataset.lesson;state.lessons[id].status=e.target.value;if(!state.startDate&&e.target.value!=='todo')state.startDate=dateToday();persist();renderNav();toast('状态已更新，按你的自检结果记录');}
  if(e.target.id==='startDate'){state.startDate=e.target.value||null;persist();render();}
 });
-document.querySelector('#themeButton').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';applyTheme();persist();});
-document.querySelector('#exportButton').addEventListener('click',exportBackup);
-document.querySelector('#importInput').addEventListener('change',importBackup);
-document.querySelector('label[for=importInput]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();document.querySelector('#importInput').click();}});
+StackPage.querySelector('#themeButton').addEventListener('click',()=>{state.theme=state.theme==='dark'?'light':'dark';applyTheme();persist();});
+StackPage.querySelector('#exportButton').addEventListener('click',exportBackup);
+StackPage.querySelector('#importInput').addEventListener('change',importBackup);
+StackPage.querySelector('label[for=importInput]').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();StackPage.querySelector('#importInput').click();}});
 window.addEventListener('hashchange',()=>{if(saveTimer)persist();render();});
 window.addEventListener('pagehide',()=>{if(saveTimer)persist();});
 const mobileMedia=matchMedia('(max-width:760px)');
-if(mobileMedia.matches)document.querySelector('#mobileContents').open=false;
-mobileMedia.addEventListener('change',event=>{document.querySelector('#mobileContents').open=!event.matches;});
+if(mobileMedia.matches)StackPage.querySelector('#mobileContents').open=false;
+mobileMedia.addEventListener('change',event=>{StackPage.querySelector('#mobileContents').open=!event.matches;});
 applyTheme();if(loaded.warning)warn(loaded.warning);render();

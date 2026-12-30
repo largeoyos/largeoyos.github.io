@@ -1,235 +1,233 @@
-:root {
-    --bg: #f8f9fa;
-    --text: #2d3436;
-    --primary: #2ecc71; /* 科大绿风格 */
-    --accent: #0984e3;
-    --card-bg: #ffffff;
-    --soft-border: #e9eef2;
+.stack-app {
+    --bg: var(--card-background);
+    --text: var(--card-text-color-main);
+    --primary: var(--accent-color); /* 科大绿风格 */
+    --accent: var(--accent-color);
+    --card-bg: var(--card-background);
+    --soft-border: var(--card-separator-color);
     --highlight: #ffb347;
 }
 
-body {
-    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
-    background-color: var(--bg);
-    color: var(--text);
+.stack-app {
+    font-family: var(--base-font-family);
+    background-color: var(--card-background);
+    color: inherit;
     line-height: 1.6;
-    margin: 0;
-    padding: 0;
 }
 
-.global-nav {
-    background: #1e272e;
+.stack-app .global-nav {
+    background: var(--card-background);
     padding: 12px 0;
     text-align: center;
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    box-shadow: var(--shadow-l1);
 }
 
-.global-nav a {
-    color: #dfe6e9;
+.stack-app .global-nav a {
+    color: inherit;
     text-decoration: none;
     margin: 0 15px;
     font-weight: bold;
-    font-size: 0.95rem;
+    font-size: 1.52rem;
     transition: color 0.3s;
 }
 
-.global-nav a:hover {
-    color: var(--primary);
+.stack-app .global-nav a:hover {
+    color: inherit;
 }
 
-.global-nav a[aria-current="page"] {
-    color: #ffffff;
+.stack-app .global-nav a[aria-current="page"] {
+    color: inherit;
     text-decoration: underline;
     text-decoration-thickness: 2px;
-    text-underline-offset: 0.25rem;
+    text-underline-offset: 0.4rem;
 }
 
-.global-nav a:focus-visible,
-.card:focus-visible,
-.quick-nav-item:focus-visible,
-.nav-btn:focus-visible,
-.nav-select:focus-visible,
-.settings-btn:focus-visible,
-.filter-btn:focus-visible {
+.stack-app .global-nav a:focus-visible,
+.stack-app .card:focus-visible,
+.stack-app .quick-nav-item:focus-visible,
+.stack-app .nav-btn:focus-visible,
+.stack-app .nav-select:focus-visible,
+.stack-app .settings-btn:focus-visible,
+.stack-app .filter-btn:focus-visible {
     outline: 3px solid var(--highlight);
     outline-offset: 3px;
 }
 
-header {
-    background: linear-gradient(135deg, #2d3436 0%, #000000 100%);
-    color: white;
-    padding: 4rem 2rem;
+.stack-app header {
+    background: var(--card-background);
+    color: inherit;
+    padding: 6.4rem 3.2rem;
     text-align: center;
 }
 
-.container {
+.stack-app .container {
     max-width: 900px;
-    margin: -3rem auto 2rem;
+    margin: -4.8rem auto 3.2rem;
     padding: 0 20px;
 }
 
-.profile-card {
-    background: var(--card-bg);
-    padding: 2rem;
-    border-radius: 15px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+.stack-app .profile-card {
+    background: var(--card-background);
+    padding: 3.2rem;
+    border-radius: var(--card-border-radius);
+    box-shadow: var(--shadow-l1);
     text-align: center;
 }
 
-.stats-grid {
+.stack-app .stats-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
     gap: 20px;
-    margin-top: 2rem;
+    margin-top: 3.2rem;
 }
 
-.card {
-    background: var(--card-bg);
-    padding: 1.5rem;
-    border-radius: 12px;
-    border-left: 5px solid var(--primary);
+.stack-app .card {
+    background: var(--card-background);
+    padding: 2.4rem;
+    border-radius: var(--card-border-radius);
+    border-left: 1px solid var(--card-separator-color);
     transition: transform 0.3s ease;
     text-decoration: none;
     color: inherit;
     display: block;
 }
 
-.card:hover {
+.stack-app .card:hover {
     transform: translateY(-5px);
-    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+    box-shadow: var(--shadow-l1);
 }
 
-.card h3 { margin-top: 0; color: var(--accent); }
+.stack-app .card h3 { margin-top: 0; color: inherit; }
 
-.fortune-card {
-    margin-top: 2rem;
-    padding: 1.5rem;
-    border-radius: 18px;
-    background: linear-gradient(180deg, #ffffff 0%, #fdfefe 100%);
-    box-shadow: 0 18px 40px rgba(0, 0, 0, 0.08);
-    border: 1px solid rgba(9, 132, 227, 0.08);
+.stack-app .fortune-card {
+    margin-top: 3.2rem;
+    padding: 2.4rem;
+    border-radius: var(--card-border-radius);
+    background: var(--card-background);
+    box-shadow: var(--shadow-l1);
+    border: 1px solid var(--card-separator-color);
 }
 
-.fortune-card__head {
+.stack-app .fortune-card__head {
     display: flex;
     justify-content: space-between;
-    gap: 1rem;
+    gap: 1.6rem;
     align-items: flex-start;
     flex-wrap: wrap;
 }
 
-.fortune-card__head h2 {
-    margin: 0.15rem 0 0.3rem;
-    font-size: 1.5rem;
+.stack-app .fortune-card__head h2 {
+    margin: 0.24rem 0 0.48rem;
+    font-size: 2.4rem;
 }
 
-.section-kicker {
+.stack-app .section-kicker {
     margin: 0;
-    color: var(--accent);
-    font-size: 0.82rem;
+    color: inherit;
+    font-size: 1.312rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
-#calendar-heading {
+.stack-app #calendar-heading {
     margin: 0;
-    color: #636e72;
+    color: inherit;
 }
 
-.fortune-chip {
+.stack-app .fortune-chip {
     min-width: 160px;
-    padding: 0.9rem 1rem;
-    border-radius: 14px;
-    background: linear-gradient(135deg, rgba(46, 204, 113, 0.14), rgba(9, 132, 227, 0.12));
-    border: 1px solid rgba(46, 204, 113, 0.15);
+    padding: 1.44rem 1.6rem;
+    border-radius: var(--card-border-radius);
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
     text-align: right;
 }
 
-.fortune-chip span {
+.stack-app .fortune-chip span {
     display: block;
-    font-size: 0.8rem;
-    color: #636e72;
-    margin-bottom: 0.15rem;
+    font-size: 1.28rem;
+    color: inherit;
+    margin-bottom: 0.24rem;
 }
 
-.fortune-chip strong {
-    font-size: 1.05rem;
-    color: #1e272e;
+.stack-app .fortune-chip strong {
+    font-size: 1.68rem;
+    color: inherit;
 }
 
-.fortune-card__meta {
+.stack-app .fortune-card__meta {
     display: flex;
     flex-wrap: wrap;
-    gap: 0.6rem;
-    margin-top: 1rem;
+    gap: 0.96rem;
+    margin-top: 1.6rem;
 }
 
-.meta-pill {
+.stack-app .meta-pill {
     display: inline-flex;
     align-items: center;
-    padding: 0.45rem 0.75rem;
+    padding: 0.72rem 1.2rem;
     border-radius: 999px;
-    background: #f6fbff;
-    border: 1px solid var(--soft-border);
-    color: #34495e;
-    font-size: 0.92rem;
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    color: inherit;
+    font-size: 1.472rem;
     font-variant-numeric: tabular-nums;
 }
 
-.fortune-layout {
-    margin-top: 1.25rem;
+.stack-app .fortune-layout {
+    margin-top: 2rem;
     display: grid;
     grid-template-columns: minmax(0, 1.45fr) minmax(260px, 0.85fr);
-    gap: 1rem;
+    gap: 1.6rem;
 }
 
-.calendar-shell,
-.clock-box,
-.fortune-box {
-    background: var(--card-bg);
-    border-radius: 16px;
-    border: 1px solid var(--soft-border);
-    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.04);
+.stack-app .calendar-shell,
+.stack-app .clock-box,
+.stack-app .fortune-box {
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    border: 1px solid var(--card-separator-color);
+    box-shadow: var(--shadow-l1);
     /* Allow vertical page panning by default but enable JS to capture horizontal gestures.
        Also hide overflow when animating slides. */
     touch-action: pan-y;
     overflow: hidden;
 }
 
-.calendar-shell {
-    padding: 1rem;
+.stack-app .calendar-shell {
+    padding: 1.6rem;
 }
 
-.weekday-row,
-.calendar-grid {
+.stack-app .weekday-row,
+.stack-app .calendar-grid {
     display: grid;
     grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 0.5rem;
+    gap: 0.8rem;
 }
 
-.weekday-row {
-    margin-bottom: 0.65rem;
-    color: #636e72;
-    font-size: 0.85rem;
+.stack-app .weekday-row {
+    margin-bottom: 1.04rem;
+    color: inherit;
+    font-size: 1.36rem;
     text-align: center;
     font-weight: 700;
 }
 
-.calendar-grid {
+.stack-app .calendar-grid {
     min-height: 360px;
 }
 
-.calendar-day {
+.stack-app .calendar-day {
     min-height: 88px;
-    padding: 0.7rem 0.55rem;
-    border: 1px solid #edf1f4;
-    border-radius: 14px;
-    background: linear-gradient(180deg, #fff 0%, #fbfdff 100%);
-    color: var(--text);
+    padding: 1.12rem 0.88rem;
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    background: var(--card-background);
+    color: inherit;
     text-align: left;
     cursor: pointer;
     transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
@@ -238,209 +236,209 @@ header {
     justify-content: space-between;
 }
 
-.calendar-day:hover {
+.stack-app .calendar-day:hover {
     transform: translateY(-2px);
-    box-shadow: 0 12px 18px rgba(0, 0, 0, 0.06);
-    border-color: rgba(9, 132, 227, 0.35);
+    box-shadow: var(--shadow-l1);
+    border-color: var(--card-separator-color);
 }
 
-.calendar-day.is-outside {
+.stack-app .calendar-day.is-outside {
     opacity: 0.45;
 }
 
-.calendar-day.is-today {
-    border-color: rgba(46, 204, 113, 0.6);
-    box-shadow: inset 0 0 0 1px rgba(46, 204, 113, 0.28);
+.stack-app .calendar-day.is-today {
+    border-color: var(--card-separator-color);
+    box-shadow: var(--shadow-l1);
 }
 
-.calendar-day.is-selected {
-    border-color: var(--accent);
-    background: linear-gradient(180deg, rgba(9, 132, 227, 0.1), #ffffff 65%);
-    box-shadow: 0 14px 24px rgba(9, 132, 227, 0.15);
+.stack-app .calendar-day.is-selected {
+    border-color: var(--card-separator-color);
+    background: var(--card-background);
+    box-shadow: var(--shadow-l1);
 }
 
-.calendar-day.has-jieqi {
-    border-color: rgba(46, 204, 113, 0.4);
-    background: linear-gradient(180deg, #fff 0%, #f6fff9 100%);
+.stack-app .calendar-day.has-jieqi {
+    border-color: var(--card-separator-color);
+    background: var(--card-background);
 }
 
-.calendar-day.has-jieqi .day-tag {
-    background: #27ae60;
-    color: #ffffff;
-    box-shadow: 0 2px 4px rgba(39, 174, 96, 0.2);
+.stack-app .calendar-day.has-jieqi .day-tag {
+    background: var(--card-background);
+    color: inherit;
+    box-shadow: var(--shadow-l1);
 }
 
-.solar-day {
-    font-size: 1.25rem;
+.stack-app .solar-day {
+    font-size: 2rem;
     font-weight: 800;
-    color: #1e272e;
+    color: inherit;
 }
 
-.lunar-day {
-    font-size: 0.86rem;
-    color: #636e72;
+.stack-app .lunar-day {
+    font-size: 1.376rem;
+    color: inherit;
     line-height: 1.2;
 }
 
-.calendar-day .day-tag {
+.stack-app .calendar-day .day-tag {
     align-self: flex-start;
     display: inline-flex;
     align-items: center;
-    padding: 0.15rem 0.45rem;
+    padding: 0.24rem 0.72rem;
     border-radius: 999px;
-    background: rgba(255, 179, 71, 0.14);
-    color: #b76a00;
-    font-size: 0.72rem;
+    background: var(--card-background);
+    color: inherit;
+    font-size: 1.152rem;
     font-weight: 700;
 }
 
 /* 日历导航控件 */
-.calendar-nav {
+.stack-app .calendar-nav {
     display: flex;
     align-items: center;
-    gap: 0.5rem;
-    margin: 0.5rem 0;
+    gap: 0.8rem;
+    margin: 0.8rem 0;
 }
 
-.nav-btn {
-    background: #f1f2f6;
-    border: 1px solid var(--soft-border);
-    border-radius: 6px;
-    padding: 0.3rem 0.6rem;
+.stack-app .nav-btn {
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    border-radius: var(--card-border-radius);
+    padding: 0.48rem 0.96rem;
     cursor: pointer;
-    font-size: 0.9rem;
+    font-size: 1.44rem;
     transition: all 0.2s;
-    color: var(--text);
+    color: inherit;
 }
 
-.nav-btn:hover {
-    background: var(--soft-border);
-    border-color: #ced6e0;
+.stack-app .nav-btn:hover {
+    background: var(--card-background);
+    border-color: var(--card-separator-color);
 }
 
-.today-btn {
-    background: rgba(46, 204, 113, 0.1);
-    color: #27ae60;
+.stack-app .today-btn {
+    background: var(--card-background);
+    color: inherit;
     font-weight: bold;
-    margin-left: 0.2rem;
+    margin-left: 0.32rem;
 }
 
-.today-btn:hover {
-    background: rgba(46, 204, 113, 0.2);
+.stack-app .today-btn:hover {
+    background: var(--card-background);
 }
 
-.nav-selectors {
+.stack-app .nav-selectors {
     display: flex;
-    gap: 0.3rem;
+    gap: 0.48rem;
 }
 
-.nav-select {
-    padding: 0.2rem 0.4rem;
-    border-radius: 6px;
-    border: 1px solid var(--soft-border);
-    background: #fff;
-    font-size: 0.9rem;
-    color: var(--text);
+.stack-app .nav-select {
+    padding: 0.32rem 0.64rem;
+    border-radius: var(--card-border-radius);
+    border: 1px solid var(--card-separator-color);
+    background: var(--card-background);
+    font-size: 1.44rem;
+    color: inherit;
     cursor: pointer;
 }
 
-.nav-select:focus {
+.stack-app .nav-select:focus {
     outline: none;
-    border-color: var(--accent);
+    border-color: var(--card-separator-color);
 }
 
-.fortune-panel {
+.stack-app .fortune-panel {
     display: grid;
-    gap: 1rem;
+    gap: 1.6rem;
 }
 
-.clock-box,
-.fortune-box {
-    padding: 1.1rem 1.1rem 1.2rem;
+.stack-app .clock-box,
+.stack-app .fortune-box {
+    padding: 1.76rem 1.76rem 1.92rem;
 }
 
-.clock-box h3,
-.fortune-box h3 {
-    margin: 0.35rem 0 0.4rem;
-    color: #1e272e;
-    font-size: 1.35rem;
+.stack-app .clock-box h3,
+.stack-app .fortune-box h3 {
+    margin: 0.56rem 0 0.64rem;
+    color: inherit;
+    font-size: 2.16rem;
 }
 
-#ancient-clock-detail,
-#modern-clock {
-    margin: 0.2rem 0 0;
-    color: #636e72;
-    font-size: 0.96rem;
+.stack-app #ancient-clock-detail,
+.stack-app #modern-clock {
+    margin: 0.32rem 0 0;
+    color: inherit;
+    font-size: 1.536rem;
 }
 
-#fortune-score {
-    color: var(--accent);
+.stack-app #fortune-score {
+    color: inherit;
 }
 
-#fortune-tier {
-    margin: 0.2rem 0 0.6rem;
-    font-size: 1.15rem;
+.stack-app #fortune-tier {
+    margin: 0.32rem 0 0.96rem;
+    font-size: 1.84rem;
     font-weight: 700;
-    color: #d63031;
+    color: inherit;
 }
 
-#fortune-tier:has(+ #fortune-detail-group) {
+.stack-app #fortune-tier:has(+ #fortune-detail-group) {
     /* when followed by detail group */
 }
 
-#fortune-yi,
-#fortune-ji {
-    margin: 0.3rem 0 0;
-    font-size: 0.92rem;
+.stack-app #fortune-yi,
+.stack-app #fortune-ji {
+    margin: 0.48rem 0 0;
+    font-size: 1.472rem;
     line-height: 1.5;
-    color: #2d3436;
+    color: inherit;
 }
 
-#fortune-ji {
-    color: #636e72;
+.stack-app #fortune-ji {
+    color: inherit;
 }
 
-.clock-note {
-    margin-top: 0.8rem;
-    font-size: 0.88rem;
-    color: #7f8c8d;
+.stack-app .clock-note {
+    margin-top: 1.28rem;
+    font-size: 1.408rem;
+    color: inherit;
 }
 
 @media (max-width: 860px) {
-    .fortune-layout {
+    .stack-app .fortune-layout {
         grid-template-columns: 1fr;
     }
 
-    .fortune-chip {
+    .stack-app .fortune-chip {
         text-align: left;
     }
 }
 
 @media (max-width: 560px) {
-    .fortune-card {
-        padding: 1rem;
+    .stack-app .fortune-card {
+        padding: 1.6rem;
     }
 
-    .calendar-shell {
-        padding: 0.8rem;
+    .stack-app .calendar-shell {
+        padding: 1.28rem;
     }
 
-    .calendar-day {
+    .stack-app .calendar-day {
         min-height: 76px;
-        padding: 0.6rem 0.5rem;
-        border-radius: 12px;
+        padding: 0.96rem 0.8rem;
+        border-radius: var(--card-border-radius);
     }
 
-    .solar-day {
-        font-size: 1.08rem;
+    .stack-app .solar-day {
+        font-size: 1.728rem;
     }
 }
 
 @media (max-width: 768px) {
-    .global-nav {
+    .stack-app .global-nav {
         display: flex;
         justify-content: flex-start;
-        gap: 0.5rem;
+        gap: 0.8rem;
         overflow-x: auto;
         padding: 10px 12px;
         white-space: nowrap;
@@ -448,146 +446,146 @@ header {
         scrollbar-width: thin;
     }
 
-    .global-nav a {
+    .stack-app .global-nav a {
         flex: 0 0 auto;
         margin: 0;
-        padding: 0.35rem 0.55rem;
+        padding: 0.56rem 0.88rem;
         border-radius: 999px;
-        background: rgba(255, 255, 255, 0.06);
+        background: var(--card-background);
     }
 }
 
-.tag {
+.stack-app .tag {
     display: inline-block;
-    background: #eee;
+    background: var(--card-background);
     padding: 2px 8px;
-    border-radius: 4px;
-    font-size: 0.8rem;
+    border-radius: var(--card-border-radius);
+    font-size: 1.28rem;
     margin-right: 5px;
 }
 
-footer { text-align: center; padding: 2rem; color: #636e72; font-size: 0.9rem; }
+.stack-app footer { text-align: center; padding: 3.2rem; color: inherit; font-size: 1.44rem; }
 
 /* 代码块复制按钮样式 */
-pre {
+.stack-app pre {
     position: relative;
 }
 
-.copy-code-btn {
+.stack-app .copy-code-btn {
     position: absolute;
     top: 8px;
     right: 8px;
-    background: rgba(255, 255, 255, 0.2);
-    color: #e0e0e0;
+    background: var(--card-background);
+    color: inherit;
     border: none;
-    border-radius: 4px;
+    border-radius: var(--card-border-radius);
     padding: 4px 8px;
-    font-size: 0.8rem;
+    font-size: 1.28rem;
     cursor: pointer;
     transition: all 0.3s ease;
     opacity: 0;
     z-index: 10;
 }
 
-pre:hover .copy-code-btn {
+.stack-app pre:hover .copy-code-btn {
     opacity: 1;
 }
 
-.copy-code-btn:hover {
-    background: rgba(255, 255, 255, 0.4);
-    color: #fff;
+.stack-app .copy-code-btn:hover {
+    background: var(--card-background);
+    color: inherit;
 }
 
 /* 设置按钮样式 */
-.settings-btn {
-    background: #f1f2f6;
-    border: 1px solid var(--soft-border);
-    padding: 0.5rem 1rem;
-    border-radius: 8px;
-    font-size: 0.9rem;
-    color: var(--text);
+.stack-app .settings-btn {
+    background: var(--card-background);
+    border: 1px solid var(--card-separator-color);
+    padding: 0.8rem 1.6rem;
+    border-radius: var(--card-border-radius);
+    font-size: 1.44rem;
+    color: inherit;
     cursor: pointer;
     transition: all 0.2s ease;
     display: flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.8rem;
 }
 
-.settings-btn:hover {
-    background: #e1e2e6;
-    border-color: var(--accent);
-    color: var(--accent);
+.stack-app .settings-btn:hover {
+    background: var(--card-background);
+    border-color: var(--card-separator-color);
+    color: inherit;
 }
 
 /* ===== 快捷导航页面样式 ===== */
-.quick-nav-section {
-    margin-top: 2.5rem;
+.stack-app .quick-nav-section {
+    margin-top: 4rem;
 }
 
-.quick-nav-category-title {
-    font-size: 1.3rem;
-    color: var(--text);
-    margin: 0 0 1rem;
-    padding-bottom: 0.4rem;
-    border-bottom: 2px solid var(--soft-border);
+.stack-app .quick-nav-category-title {
+    font-size: 2.08rem;
+    color: inherit;
+    margin: 0 0 1.6rem;
+    padding-bottom: 0.64rem;
+    border-bottom: 1px solid var(--card-separator-color);
 }
 
-.quick-nav-grid {
+.stack-app .quick-nav-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
     gap: 16px;
 }
 
-.quick-nav-item {
+.stack-app .quick-nav-item {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 0.5rem;
-    padding: 1.5rem 1rem;
-    background: var(--card-bg);
-    border-radius: 14px;
-    border: 1px solid var(--soft-border);
+    gap: 0.8rem;
+    padding: 2.4rem 1.6rem;
+    background: var(--card-background);
+    border-radius: var(--card-border-radius);
+    border: 1px solid var(--card-separator-color);
     text-decoration: none;
-    color: var(--text);
+    color: inherit;
     transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     text-align: center;
 }
 
-.quick-nav-item:hover {
+.stack-app .quick-nav-item:hover {
     transform: translateY(-5px);
-    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
-    border-color: var(--accent);
+    box-shadow: var(--shadow-l1);
+    border-color: var(--card-separator-color);
 }
 
-.quick-nav-icon {
-    font-size: 2rem;
+.stack-app .quick-nav-icon {
+    font-size: 3.2rem;
     line-height: 1;
 }
 
-.quick-nav-name {
+.stack-app .quick-nav-name {
     font-weight: 700;
-    font-size: 0.95rem;
-    color: var(--text);
+    font-size: 1.52rem;
+    color: inherit;
 }
 
-.quick-nav-desc {
-    font-size: 0.75rem;
-    color: #7f8c8d;
+.stack-app .quick-nav-desc {
+    font-size: 1.2rem;
+    color: inherit;
 }
 
 @media (max-width: 560px) {
-    .quick-nav-grid {
+    .stack-app .quick-nav-grid {
         grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
         gap: 10px;
     }
 
-    .quick-nav-item {
-        padding: 1.2rem 0.8rem;
+    .stack-app .quick-nav-item {
+        padding: 1.92rem 1.28rem;
     }
 
-    .quick-nav-icon {
-        font-size: 1.6rem;
+    .stack-app .quick-nav-icon {
+        font-size: 2.56rem;
     }
 }
 

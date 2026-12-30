@@ -1,4 +1,4 @@
-const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (publicPdfFilter) for (const node of publicPdfFilter.childNodes) if (node.nodeType === 3) node.textContent = '有原文来源';
+const publicPdfFilter = StackPage.getElementById('pdfOnly')?.parentElement; if (publicPdfFilter) for (const node of publicPdfFilter.childNodes) if (node.nodeType === 3) node.textContent = '有原文来源';
 /* Buildless, offline-first archive. All catalog text is inserted as text, never HTML. */
 (function () {
   'use strict';
@@ -17,7 +17,7 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
   const readingRank = { selected: 3, prior: 2, screen: 1, none: 0 };
   const evidenceLabels = { code: '代码审阅', experiment: '实验关联', environment: '环境预检', analysis: '离线分析' };
   const storageKey = 'dcvc-literature-atlas-queue-v1';
-  const $ = id => document.getElementById(id);
+  const $ = id => StackPage.getElementById(id);
   const normalize = value => String(value || '').normalize('NFKC').toLocaleLowerCase();
   const state = { view: 'archive', query: '', field: '', year: '', level: '', newOnly: false,
     codeOnly: false, pdfOnly: false, queueOnly: false, sort: 'year-desc', compare: [], queue: new Set() };
@@ -119,7 +119,7 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
   }
   function setView(view) {
     state.view = ['archive', 'map', 'paths'].includes(view) ? view : 'archive';
-    document.querySelectorAll('.view-tab').forEach(tab => {
+    StackPage.querySelectorAll('.view-tab').forEach(tab => {
       const selected = tab.dataset.view === state.view;
       tab.classList.toggle('active', selected);
       if (selected) tab.setAttribute('aria-current', 'page'); else tab.removeAttribute('aria-current');
@@ -150,7 +150,7 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
       const option = node('option', '', year); option.value = String(year); $('yearFilter').append(option);
     });
     levels.forEach(level => { const option = node('option', '', level.label); option.value = level.id; $('levelFilter').append(option); });
-    const mapNote = document.querySelector('#mapView .map-intro p');
+    const mapNote = StackPage.querySelector('#mapView .map-intro p');
     mapNote.textContent = '领域是研究视角，不是互斥分类。' + (meta.relationNote || '连线表示本项目整理的阅读路径，不是论文引用关系。');
   }
   function renderFields() {
@@ -349,7 +349,7 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
     else if (state.view === 'map') renderMap(results);
     else renderPaths(results);
     renderCompareBar();
-    if (focused) [...document.querySelectorAll('[data-focus-key]')].find(item => item.dataset.focusKey === focused)?.focus({ preventScroll: true });
+    if (focused) [...StackPage.querySelectorAll('[data-focus-key]')].find(item => item.dataset.focusKey === focused)?.focus({ preventScroll: true });
   }
   function section(title, text, className) {
     const wrapper = node('section', 'detail-section' + (className ? ' ' + className : ''));
@@ -467,11 +467,11 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
   }
   function setupDialog(dialog) {
     dialog.addEventListener('close', () => {
-      if (!document.querySelector('dialog[open]')) document.body.style.overflow = '';
+      if (!StackPage.querySelector('dialog[open]')) document.body.style.overflow = '';
       const previous = focusBeforeDialog.get(dialog.id);
       if (previous && previous.element && previous.element.isConnected) previous.element.focus();
       else if (previous && previous.key) {
-        const replacement = [...document.querySelectorAll('[data-focus-key]')].find(item => item.dataset.focusKey === previous.key);
+        const replacement = [...StackPage.querySelectorAll('[data-focus-key]')].find(item => item.dataset.focusKey === previous.key);
         if (replacement) replacement.focus(); else $('searchInput').focus();
       }
     });
@@ -493,8 +493,8 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
     [['yearFilter', 'year'], ['levelFilter', 'level'], ['sortSelect', 'sort']].forEach(([id, key]) => $(id).addEventListener('change', event => { state[key] = event.target.value; render(); }));
     ['newOnly', 'codeOnly', 'pdfOnly'].forEach(key => $(key).addEventListener('change', event => { state[key] = event.target.checked; render(); }));
     ['resetFilters', 'emptyReset'].forEach(id => $(id).addEventListener('click', resetFilters));
-    document.querySelectorAll('.view-tab').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
-    document.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); resetFilters(); setView('archive'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+    StackPage.querySelectorAll('.view-tab').forEach(tab => tab.addEventListener('click', () => setView(tab.dataset.view)));
+    StackPage.querySelector('.brand').addEventListener('click', event => { event.preventDefault(); resetFilters(); setView('archive'); window.scrollTo({ top: 0, behavior: 'smooth' }); });
     $('queueOnly').addEventListener('click', () => { state.queueOnly = !state.queueOnly; setView('archive'); });
     $('exportQueue').addEventListener('click', () => {
       const ids = [...state.queue];
@@ -508,7 +508,7 @@ const publicPdfFilter = document.getElementById('pdfOnly')?.parentElement; if (p
     $('closeCompare').addEventListener('click', () => closeDialog($('compareDialog')));
     setupDialog($('paperDialog')); setupDialog($('compareDialog'));
     document.addEventListener('keydown', event => {
-      if (event.key === '/' && !document.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { event.preventDefault(); $('searchInput').focus(); }
+      if (event.key === '/' && !StackPage.querySelector('dialog[open]') && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !document.activeElement.isContentEditable) { event.preventDefault(); $('searchInput').focus(); }
     });
   }
   // Small pure API for reproducible catalog/filter checks; no mutations or network calls.

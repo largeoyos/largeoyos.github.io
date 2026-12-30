@@ -1,5 +1,5 @@
-const practiceTabs = [...document.querySelectorAll('.practice-tab')];
-const practicePanels = [...document.querySelectorAll('[data-practice-panel]')];
+const practiceTabs = [...StackPage.querySelectorAll('.practice-tab')];
+const practicePanels = [...StackPage.querySelectorAll('[data-practice-panel]')];
 const allProgressKeys = ['signal', 'position', 'bias'];
 const progressStorageKey = 'largeoyos-quant-lab-progress-v1';
 
@@ -15,8 +15,8 @@ let progress = readProgress();
 
 function updateProgress() {
     const completed = allProgressKeys.filter((key) => progress[key]).length;
-    document.getElementById('progress-label').textContent = `${completed} / ${allProgressKeys.length} 已完成`;
-    document.getElementById('progress-fill').style.width = `${(completed / allProgressKeys.length) * 100}%`;
+    StackPage.getElementById('progress-label').textContent = `${completed} / ${allProgressKeys.length} 已完成`;
+    StackPage.getElementById('progress-fill').style.width = `${(completed / allProgressKeys.length) * 100}%`;
     localStorage.setItem(progressStorageKey, JSON.stringify(progress));
 }
 
@@ -43,20 +43,20 @@ function selectPractice(name) {
 
 practiceTabs.forEach((tab) => tab.addEventListener('click', () => selectPractice(tab.dataset.practice)));
 
-document.querySelectorAll('.node-button').forEach((button) => {
+StackPage.querySelectorAll('.node-button').forEach((button) => {
     button.addEventListener('click', () => {
         selectPractice(button.dataset.focus);
-        document.getElementById('practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
+        StackPage.getElementById('practice').scrollIntoView({ behavior: 'smooth', block: 'start' });
     });
 });
 
-document.querySelectorAll('#signal-answers button').forEach((button) => {
+StackPage.querySelectorAll('#signal-answers button').forEach((button) => {
     button.addEventListener('click', () => {
         const correct = button.dataset.answer === 'long';
-        document.querySelectorAll('#signal-answers button').forEach((item) => item.classList.remove('is-correct', 'is-wrong'));
+        StackPage.querySelectorAll('#signal-answers button').forEach((item) => item.classList.remove('is-correct', 'is-wrong'));
         button.classList.add(correct ? 'is-correct' : 'is-wrong');
 
-        const feedback = document.getElementById('signal-feedback');
+        const feedback = StackPage.getElementById('signal-feedback');
         feedback.className = `answer-feedback ${correct ? 'is-success' : 'is-error'}`;
         feedback.textContent = correct
             ? '正确。信号在收盘后才完整确认；教学回测中通常应以下一根 K 线可交易的价格执行，并计入成本。'
@@ -66,10 +66,10 @@ document.querySelectorAll('#signal-answers button').forEach((button) => {
     });
 });
 
-const capitalInput = document.getElementById('capital-input');
-const riskInput = document.getElementById('risk-input');
-const entryInput = document.getElementById('entry-input');
-const stopInput = document.getElementById('stop-input');
+const capitalInput = StackPage.getElementById('capital-input');
+const riskInput = StackPage.getElementById('risk-input');
+const entryInput = StackPage.getElementById('entry-input');
+const stopInput = StackPage.getElementById('stop-input');
 const currency = new Intl.NumberFormat('zh-CN', { style: 'currency', currency: 'CNY', maximumFractionDigits: 0 });
 
 function updatePositionResult() {
@@ -80,29 +80,29 @@ function updatePositionResult() {
     const riskBudget = capital * riskRate;
     const perShareRisk = entry - stop;
 
-    document.getElementById('capital-output').textContent = currency.format(capital);
-    document.getElementById('risk-output').textContent = `${Number(riskInput.value).toFixed(2).replace(/\.00$/, '')}%`;
-    document.getElementById('risk-budget').textContent = currency.format(riskBudget);
+    StackPage.getElementById('capital-output').textContent = currency.format(capital);
+    StackPage.getElementById('risk-output').textContent = `${Number(riskInput.value).toFixed(2).replace(/\.00$/, '')}%`;
+    StackPage.getElementById('risk-budget').textContent = currency.format(riskBudget);
 
     if (!Number.isFinite(perShareRisk) || perShareRisk <= 0) {
-        document.getElementById('per-share-risk').textContent = '需低于入场价';
-        document.getElementById('share-count').textContent = '—';
-        document.getElementById('position-value').textContent = '—';
+        StackPage.getElementById('per-share-risk').textContent = '需低于入场价';
+        StackPage.getElementById('share-count').textContent = '—';
+        StackPage.getElementById('position-value').textContent = '—';
         return false;
     }
 
     const shares = Math.floor(riskBudget / perShareRisk);
-    document.getElementById('per-share-risk').textContent = `¥${perShareRisk.toFixed(2)}`;
-    document.getElementById('share-count').textContent = `${shares.toLocaleString('zh-CN')} 股`;
-    document.getElementById('position-value').textContent = currency.format(shares * entry);
+    StackPage.getElementById('per-share-risk').textContent = `¥${perShareRisk.toFixed(2)}`;
+    StackPage.getElementById('share-count').textContent = `${shares.toLocaleString('zh-CN')} 股`;
+    StackPage.getElementById('position-value').textContent = currency.format(shares * entry);
     return true;
 }
 
 [capitalInput, riskInput, entryInput, stopInput].forEach((input) => input.addEventListener('input', updatePositionResult));
 
-document.getElementById('check-position').addEventListener('click', () => {
+StackPage.getElementById('check-position').addEventListener('click', () => {
     const valid = updatePositionResult();
-    const feedback = document.getElementById('position-feedback');
+    const feedback = StackPage.getElementById('position-feedback');
     feedback.className = `position-feedback ${valid ? 'is-success' : 'is-error'}`;
     feedback.textContent = valid
         ? '核对完成：止损越远，每股风险越高，可持仓数量应越少。实际交易还需考虑整手、滑点与流动性。'
@@ -110,13 +110,13 @@ document.getElementById('check-position').addEventListener('click', () => {
     if (valid) completePractice('position');
 });
 
-document.querySelectorAll('#bias-answers button').forEach((button) => {
+StackPage.querySelectorAll('#bias-answers button').forEach((button) => {
     button.addEventListener('click', () => {
         const correct = button.dataset.answer === 'lookahead';
-        document.querySelectorAll('#bias-answers button').forEach((item) => item.classList.remove('is-correct', 'is-wrong'));
+        StackPage.querySelectorAll('#bias-answers button').forEach((item) => item.classList.remove('is-correct', 'is-wrong'));
         button.classList.add(correct ? 'is-correct' : 'is-wrong');
 
-        const feedback = document.getElementById('bias-feedback');
+        const feedback = StackPage.getElementById('bias-feedback');
         feedback.classList.toggle('is-success', correct);
         feedback.querySelector('span').textContent = correct ? '正确 / LOOK-AHEAD BIAS' : '再检查时间线';
         feedback.querySelector('p').textContent = correct
@@ -127,7 +127,7 @@ document.querySelectorAll('#bias-answers button').forEach((button) => {
     });
 });
 
-document.getElementById('reset-progress').addEventListener('click', () => {
+StackPage.getElementById('reset-progress').addEventListener('click', () => {
     progress = { signal: false, position: false, bias: false };
     updateProgress();
 });

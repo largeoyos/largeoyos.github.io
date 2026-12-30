@@ -1,0 +1,102 @@
+{
+  "title": "FLXG",
+  "url": "/games/flxg-2048/index.html",
+  "layout": "application",
+  "sourcePath": "games/flxg-2048/index.html",
+  "sourceHead": "<link href=\"style/main.css\" rel=\"stylesheet\" type=\"text/css\">",
+  "sourceStyles": "",
+  "sourceKind": "games",
+  "sourceBodyClass": "",
+  "embeddedWidget": false,
+  "build": {
+    "list": "never"
+  }
+}
+
+<div class="source-document " >
+  <nav aria-label="全站导航" style="padding: 12px 0;text-align: center;margin-bottom: 20px">
+    <a href="../../index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">🏠 工作主页</a>
+    <a href="../../blog/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">📝 博客大厅</a>
+    <a href="../../ai-tutorials/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">📚 AI 教学</a>
+    <a href="../index.html" aria-current="page" style="text-decoration: underline;text-underline-offset: 0.4rem;margin: 0 15px;font-weight: bold;font-size: 1.52rem">🎮 游戏大厅</a>
+    <a href="../../tools/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">🔧 工具箱</a>
+    <a href="../../markets/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">📈 全球行情</a>
+    <a href="../../quant-lab/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">🧪 量化实验室</a>
+    <a href="../../quick-nav/index.html" style="text-decoration: none;margin: 0 15px;font-weight: bold;font-size: 1.52rem">🔗 快捷导航</a>
+  </nav>
+  <div class="container">
+    <div class="heading">
+      <h1 class="title">FLXG</h1>
+      <div class="scores-container">
+        <div class="score-container">0</div>
+        <div class="best-container">0</div>
+      </div>
+    </div>
+
+    <div class="above-game">
+      <p class="game-intro">合并方块帮助某坑完成 <strong>废理兴工！</strong></p>
+      <a class="restart-button">New Game</a>
+    </div>
+
+    <div class="board-size-control">
+      <label for="board-size-slider">棋盘大小: <span class="board-size-value">5 x 5</span></label>
+      <input id="board-size-slider" class="board-size-slider" type="range" min="3" max="8" step="1" value="5">
+    </div>
+
+    <div class="ai-control">
+      <button class="ai-train-button" type="button">开始训练</button>
+      <button class="ai-watch-button" type="button">欣赏AI开始</button>
+      <button class="ai-restart-button" type="button" disabled="">AI重新开始</button>
+      <label for="ai-speed-select">AI速度</label>
+      <select id="ai-speed-select" class="ai-speed-select">
+        <option value="5" selected="">正常(5步/秒)</option>
+        <option value="10">快(10步/秒)</option>
+        <option value="50">极快(50步/秒)</option>
+        <option value="500">神速(500步/秒)</option>
+        <option value="2000">超神速(2000步/秒)</option>
+      </select>
+      <span class="ai-status">AI待命</span>
+    </div>
+
+    <div class="game-container">
+      <div class="game-message">
+        <p></p>
+        <div class="lower">
+	        <a class="keep-playing-button">继续废理兴工</a>
+          <a class="retry-button">从头废理兴工</a>
+        </div>
+      <div class="score-sharing"></div></div>
+
+      <div class="grid-container">
+      </div>
+
+      <div class="tile-container">
+
+      </div>
+    </div>
+
+    <p class="game-explanation">
+      <strong class="important">怎么废理兴工:</strong> 用你的 <strong>方向键</strong> 移动方块. 当两块相同的方块碰到一起， 你就离 <strong>废理兴工</strong> 更近了一步！
+    </p>
+    <hr>
+    <p>
+    Created by <a href="http://gabrielecirulli.com" target="_blank" rel="noopener noreferrer">Gabriele Cirulli.</a> Based on <a href="https://itunes.apple.com/us/app/1024!/id823499224" target="_blank" rel="noopener noreferrer">1024 by Veewo Studio</a> and conceptually similar to <a href="http://asherv.com/threes/" target="_blank" rel="noopener noreferrer">Threes by Asher Vollmer.</a>
+    </p>
+	  <p>Source Code: <a href="https://github.com/volltin/flxg-2048">https://github.com/volltin/flxg-2048</a></p>
+<img src="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20width%3D%2248%22%20height%3D%2220%22%3E%3Ctext%20x%3D%224%22%20y%3D%2215%22%20fill%3D%22gray%22%3E%E2%80%94%3C%2Ftext%3E%3C%2Fsvg%3E" alt="">
+  </div>
+
+  <script src="js/bind_polyfill.js"></script>
+  <script src="js/classlist_polyfill.js"></script>
+  <script src="js/animframe_polyfill.js"></script>
+  <script src="js/keyboard_input_manager.js"></script>
+  <script src="js/html_actuator.js"></script>
+  <script src="js/grid.js"></script>
+  <script src="js/tile.js"></script>
+  <script src="js/local_storage_manager.js"></script>
+  <script src="js/game_manager.js"></script>
+  <script src="js/ai_player.js"></script>
+  <script src="js/application.js"></script>
+
+
+</div>

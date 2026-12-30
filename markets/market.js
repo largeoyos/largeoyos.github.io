@@ -1,8 +1,8 @@
-const chartHost = document.getElementById('advanced-chart');
-const assetName = document.getElementById('selected-asset-name');
-const assetLink = document.getElementById('selected-asset-link');
+const chartHost = StackPage.getElementById('advanced-chart');
+const assetName = StackPage.getElementById('selected-asset-name');
+const assetLink = StackPage.getElementById('selected-asset-link');
 
-const allAssetButtons = [...document.querySelectorAll('.asset-chip')];
+const allAssetButtons = [...StackPage.querySelectorAll('.asset-chip')];
 const knownAssets = new Map(
     allAssetButtons.map((button) => [button.dataset.symbol, button.dataset.name])
 );
@@ -49,9 +49,9 @@ function renderChart(symbol, name) {
         symbol,
         interval: 'D',
         timezone: 'Etc/UTC',
-        theme: 'dark',
-        backgroundColor: 'rgba(6, 14, 25, 1)',
-        gridColor: 'rgba(126, 165, 193, 0.10)',
+        theme: document.documentElement.dataset.scheme || 'light',
+        backgroundColor: getComputedStyle(document.documentElement).getPropertyValue('--card-background').trim(),
+        gridColor: 'rgba(128,128,128,0.10)',
         style: '1',
         locale: 'zh_CN',
         allow_symbol_change: true,
@@ -86,17 +86,17 @@ function selectAsset(button, updateChart = true) {
     if (updateChart) renderChart(button.dataset.symbol, button.dataset.name);
 }
 
-document.querySelectorAll('.asset-tab').forEach((tab) => {
+StackPage.querySelectorAll('.asset-tab').forEach((tab) => {
     tab.addEventListener('click', () => {
         const category = tab.dataset.category;
 
-        document.querySelectorAll('.asset-tab').forEach((item) => {
+        StackPage.querySelectorAll('.asset-tab').forEach((item) => {
             const active = item === tab;
             item.classList.toggle('is-active', active);
             item.setAttribute('aria-selected', String(active));
         });
 
-        document.querySelectorAll('[data-asset-list]').forEach((list) => {
+        StackPage.querySelectorAll('[data-asset-list]').forEach((list) => {
             const active = list.dataset.assetList === category;
             list.hidden = !active;
             list.classList.toggle('is-active', active);
@@ -110,7 +110,7 @@ allAssetButtons.forEach((button) => {
 
 function updateMarketClocks() {
     const now = new Date();
-    document.querySelectorAll('[data-market-clock]').forEach((clock) => {
+    StackPage.querySelectorAll('[data-market-clock]').forEach((clock) => {
         clock.textContent = new Intl.DateTimeFormat('zh-CN', {
             timeZone: clock.dataset.marketClock,
             hour: '2-digit',
@@ -128,7 +128,7 @@ const initialButton = allAssetButtons.find((button) => button.dataset.symbol ===
 if (initialButton) {
     const list = initialButton.closest('[data-asset-list]');
     const category = list?.dataset.assetList;
-    const tab = document.querySelector(`.asset-tab[data-category="${category}"]`);
+    const tab = StackPage.querySelector(`.asset-tab[data-category="${category}"]`);
     tab?.click();
     selectAsset(initialButton, false);
 }
@@ -136,3 +136,5 @@ if (initialButton) {
 renderChart(initialSymbol, knownAssets.get(initialSymbol) || 'Apple 苹果');
 updateMarketClocks();
 window.setInterval(updateMarketClocks, 1000);
+
+window.addEventListener("stack:scheme", () => { const active = allAssetButtons.find(button => button.classList.contains("is-selected")); if (active) renderChart(active.dataset.symbol, active.dataset.name); });

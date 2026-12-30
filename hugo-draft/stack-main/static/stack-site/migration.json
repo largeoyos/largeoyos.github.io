@@ -1,0 +1,821 @@
+{
+  "totals": {
+    "pages": 162,
+    "widgets": 0,
+    "styles": 18,
+    "scripts": 32,
+    "pdfs": 16
+  },
+  "pages": [
+    {
+      "source": "blog/index.html",
+      "url": "/blog/index.html",
+      "widget": false
+    },
+    {
+      "source": "blog/post.html",
+      "url": "/blog/post.html",
+      "widget": false
+    },
+    {
+      "source": "ai-tutorials/doc.html",
+      "url": "/ai-tutorials/doc.html",
+      "widget": false
+    },
+    {
+      "source": "ai-tutorials/index.html",
+      "url": "/ai-tutorials/index.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/index.html",
+      "url": "/tutorials/index.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/.agents/skills/paper-lecture-export/SKILL.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/.agents/skills/paper-lecture-export/SKILL.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/.agents/skills/paper-reading/SKILL.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/.agents/skills/paper-reading/SKILL.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/AGENTS.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/AGENTS.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_2021_源码/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_2021_源码/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_2021_源码/write_stream_readme.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_2021_源码/write_stream_readme.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_全文精读导航.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_全文精读导航.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_参考文献与覆盖核查.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_参考文献与覆盖核查.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验01_真实码流连通性/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验01_真实码流连通性/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验记录01_C++与P帧真实码流验证.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_实验记录01_C++与P帧真实码流验证.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_答疑01_完整代码讲解.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_答疑01_完整代码讲解.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_答疑02_底层熵编码与精读完成核查.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_答疑02_底层熵编码与精读完成核查.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读01_标题摘要与引言.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读01_标题摘要与引言.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读02_Figure1与引言贡献.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读02_Figure1与引言贡献.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读03_正文方法与实验.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读03_正文方法与实验.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读04_补充材料与总结.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_精读04_补充材料与总结.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_代码课补入前_20261015.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_代码课补入前_20261015.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_代码课补入前_20261015.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_代码课补入前_20261015.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_底层补入前_20261016.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_底层补入前_20261016.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_底层补入前_20261016.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解全文_底层补入前_20261016.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/write_stream_readme.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/write_stream_readme.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_全文精读导航.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_全文精读导航.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_参考文献与覆盖核查.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_参考文献与覆盖核查.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_答疑01_完整代码讲解.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_答疑01_完整代码讲解.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_答疑02_底层熵编码与精读完成核查.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_答疑02_底层熵编码与精读完成核查.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读01_标题摘要与引言.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读01_标题摘要与引言.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读02_Figure1与引言贡献.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读02_Figure1与引言贡献.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读03_正文方法与实验.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读03_正文方法与实验.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读04_补充材料与总结.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_精读04_补充材料与总结.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_阅读记录.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/DCVC_阅读记录.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/代码核查说明01.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/代码核查说明01.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/代码核查说明02.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/代码核查说明02.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/准备说明01.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/准备说明01.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解01_标题摘要与引言.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解01_标题摘要与引言.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解02_Figure1与贡献.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解02_Figure1与贡献.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解03_正文与补充材料.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/聊天讲解03_正文与补充材料.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明01.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明01.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明02.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明02.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明03.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明03.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明04.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明04.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明05.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明05.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明06.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明06.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明07.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/来源/补充说明07.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/cpp/ops/ops.cpp.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/cpp/ops/ops.cpp.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/cpp/rans/rans_interface.cpp.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/cpp/rans/rans_interface.cpp.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/entropy_models/entropy_models.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/entropy_models/entropy_models.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/entropy_models/video_entropy_models.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/entropy_models/video_entropy_models.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/layers/layers.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/layers/layers.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/DCVC_net.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/DCVC_net.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/priors.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/priors.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/video_net.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/video_net.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/waseda.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/models/waseda.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/utils/stream_helper.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/src/utils/stream_helper.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/test_video.py.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/test_video.py.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/外部依赖/ryg_rans/rans64.h.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/源码阅读/外部依赖/ryg_rans/rans64.h.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/资源说明.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/资源说明.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_阅读记录.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_阅读记录.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_专题01_DVC方法训练与实验.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_专题01_DVC方法训练与实验.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_略读01_整体框架与实验.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_略读01_整体框架与实验.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑01_H264学习范围.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑01_H264学习范围.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑02_预测与残差基础.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑02_预测与残差基础.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑03_H264核心流程与算法.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑03_H264核心流程与算法.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑04_讲解完成范围.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑04_讲解完成范围.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑05_GDN光流概率模型与代码.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_答疑05_GDN光流概率模型与代码.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_精读01_标题摘要与引言开篇.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_精读01_标题摘要与引言开篇.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_精读02_图像压缩到视频压缩的两大难点.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_精读02_图像压缩到视频压缩的两大难点.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解全文.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解全文.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解全文.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解全文.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解资源/interactive/video-prediction-basics.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_讲解资源/interactive/video-prediction-basics.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/iVc/DVC_阅读记录.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DVC_阅读记录.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/科研论文深度精读规则.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/科研论文深度精读规则.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/科研论文高效略读规则.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/科研论文高效略读规则.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/论文讲解全文整理提示词.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/论文讲解全文整理提示词.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/papers/论文阅读记录模板.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/papers/论文阅读记录模板.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/learned-image-compression-study/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/learned-image-compression-study/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/learned-image-compression-study/docs/experiment_log.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/learned-image-compression-study/docs/experiment_log.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/paper-reading/HPCM_代码阅读指南.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/paper-reading/HPCM_代码阅读指南.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/paper-reading/dvc-internals/DVC_学习笔记.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/paper-reading/dvc-internals/DVC_学习笔记.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/content/environment.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/content/environment.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/完整教案.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/完整教案.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/完整教案.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/完整教案.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究文献索引.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究文献索引.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究方向教材.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究方向教材.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究方向教材.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/研究方向教材.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/第三次组会专题.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/第三次组会专题.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/第三次组会专题.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/第三次组会专题.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/资料索引.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/资料索引.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/运行指南.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/downloads/运行指南.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/index.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/index.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/legacy-v1/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/legacy-v1/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/legacy-v1/index.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/pytorch-learning-plan/legacy-v1/index.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/README.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/README.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/1.2 文件结构说明.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/1.2 文件结构说明.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/10.0 常见问题.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/10.0 常见问题.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/3.3 调试任务.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/3.3 调试任务.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/3.7 使用IDE进行远程调试.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/3.7 使用IDE进行远程调试.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/7.6 自定义镜像.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/bitahub/7.6 自定义镜像.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/DCVC学习导读.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/DCVC学习导读.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/DCVC学习笔记.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/DCVC学习笔记.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/literature_survey_20261019/文献索引.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/literature_survey_20261019/文献索引.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/literature_survey_20261019/重点论文阅读卡.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/literature_survey_20261019/重点论文阅读卡.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/scope_expansion_20261019/文献索引.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/experiments/scope_expansion_20261019/文献索引.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/literature-atlas/index.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/literature-atlas/index.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DCMVC与DCVC_DT_上下文调制和推理适配.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DCMVC与DCVC_DT_上下文调制和推理适配.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DC_上下文与概率模型精读.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DC_上下文与概率模型精读.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DVC到DCVC_条件编码的收益与边界.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/DVC到DCVC_条件编码的收益与边界.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/FM_方法与消融精读.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/FM_方法与消融精读.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/RT_复杂度与可验证假设.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/RT_复杂度与可验证假设.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/UF_分块吞吐与熵解码精读.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/UF_分块吞吐与熵解码精读.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/UIIC_统一帧内帧间与刷新问题.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/UIIC_统一帧内帧间与刷新问题.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/神经视频编码_广泛文献调研_20261019.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/神经视频编码_广泛文献调研_20261019.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/00_九领域深入分析.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/00_九领域深入分析.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/00_十六领域研究地图.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/00_十六领域研究地图.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/01_概率模型与量化.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/01_概率模型与量化.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/02_表示变换与时域参考.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/02_表示变换与时域参考.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/03_实时执行与硬件.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/03_实时执行与硬件.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/04_参考失效与混合编码.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/04_参考失效与混合编码.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/05_双向结构与时间调度.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/05_双向结构与时间调度.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/06_内容适配与编码端搜索.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/06_内容适配与编码端搜索.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/07_隐式表示与逐实例压缩.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/07_隐式表示与逐实例压缩.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/08_感知与生成式编码.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/08_感知与生成式编码.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/09_评价方法与证据边界.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/09_评价方法与证据边界.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/10_训练策略与量化一致性.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/10_训练策略与量化一致性.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/11_目标码率控制与跨帧分配.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/11_目标码率控制与跨帧分配.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/12_可伸缩编码与分层依赖.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/12_可伸缩编码与分层依赖.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/13_丢包恢复与联合信源信道编码.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/13_丢包恢复与联合信源信道编码.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/14_面向机器视觉的编码.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/14_面向机器视觉的编码.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/15_内容域迁移_HDR屏幕与全景.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/15_内容域迁移_HDR屏幕与全景.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/16_标准兼容_跨平台一致性与神经包装.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/dcvc_rt_study/notes/领域分析/16_标准兼容_跨平台一致性与神经包装.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/imports/research/video-coding-practice/experiment_log.md.html",
+      "url": "/tutorials/output/tutorial-collection/imports/research/video-coding-practice/experiment_log.md.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/output/tutorial-collection/图像与视频压缩学习路线.html",
+      "url": "/tutorials/output/tutorial-collection/图像与视频压缩学习路线.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/教程合集.html",
+      "url": "/tutorials/教程合集.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-全书复习第一讲程序到外设.html",
+      "url": "/tutorials/计算机系统-全书复习第一讲程序到外设.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第一二章完整讲义.html",
+      "url": "/tutorials/计算机系统-第一二章完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第七章ARM程序设计完整讲义.html",
+      "url": "/tutorials/计算机系统-第七章ARM程序设计完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第三章存储器系统完整讲义.html",
+      "url": "/tutorials/计算机系统-第三章存储器系统完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第五章ARM处理器体系结构和编程模型完整讲义.html",
+      "url": "/tutorials/计算机系统-第五章ARM处理器体系结构和编程模型完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第八章ARM硬件与软件系统设计开发完整讲义.html",
+      "url": "/tutorials/计算机系统-第八章ARM硬件与软件系统设计开发完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第六章ARM指令系统完整讲义.html",
+      "url": "/tutorials/计算机系统-第六章ARM指令系统完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "tutorials/计算机系统-第四章总线和接口完整讲义.html",
+      "url": "/tutorials/计算机系统-第四章总线和接口完整讲义.html",
+      "widget": false
+    },
+    {
+      "source": "games/acquire/index.html",
+      "url": "/games/acquire/index.html",
+      "widget": false
+    },
+    {
+      "source": "games/flxg-2048/index.html",
+      "url": "/games/flxg-2048/index.html",
+      "widget": false
+    },
+    {
+      "source": "games/index.html",
+      "url": "/games/index.html",
+      "widget": false
+    },
+    {
+      "source": "games/lottery/index.html",
+      "url": "/games/lottery/index.html",
+      "widget": false
+    },
+    {
+      "source": "games/suika/index.html",
+      "url": "/games/suika/index.html",
+      "widget": false
+    },
+    {
+      "source": "tools/casio-991cnx/index.html",
+      "url": "/tools/casio-991cnx/index.html",
+      "widget": false
+    },
+    {
+      "source": "tools/index.html",
+      "url": "/tools/index.html",
+      "widget": false
+    },
+    {
+      "source": "tools/matrix-calculator/index.html",
+      "url": "/tools/matrix-calculator/index.html",
+      "widget": false
+    },
+    {
+      "source": "tools/random-number/index.html",
+      "url": "/tools/random-number/index.html",
+      "widget": false
+    },
+    {
+      "source": "markets/index.html",
+      "url": "/markets/index.html",
+      "widget": false
+    },
+    {
+      "source": "quant-lab/index.html",
+      "url": "/quant-lab/index.html",
+      "widget": false
+    },
+    {
+      "source": "quick-nav/index.html",
+      "url": "/quick-nav/index.html",
+      "widget": false
+    },
+    {
+      "source": "index.html",
+      "url": "/",
+      "widget": false
+    },
+    {
+      "source": "index.html",
+      "url": "/workspace.html",
+      "widget": false
+    }
+  ]
+}

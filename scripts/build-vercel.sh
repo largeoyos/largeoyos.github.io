@@ -17,6 +17,5 @@ curl --fail --silent --show-error --location --retry 3 "https://nodejs.org/dist/
 tar -xzf "${site_tools_dir}/node.tar.gz" -C "${site_tools_dir}"
 export PATH="${site_tools_dir}/node-v${node_version}-linux-x64/bin:${site_tools_dir}/go/bin:${site_tools_dir}/hugo:${PATH}"
 
-npm ci --prefix hugo-draft/stack-main --workspaces=false
 npm run build:site
 npm --prefix hugo-draft/stack-main --workspaces=false run verify

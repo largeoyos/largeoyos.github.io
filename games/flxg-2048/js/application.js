@@ -32,14 +32,14 @@ function saveBoardSize(size) {
 }
 
 function updateBoardSizeLabel(size) {
-  var label = document.querySelector(".board-size-value");
+  var label = StackPage.querySelector(".board-size-value");
   if (label) {
     label.textContent = size + " x " + size;
   }
 }
 
 function bindBoardSizeControl(gameManager) {
-  var slider = document.querySelector(".board-size-slider");
+  var slider = StackPage.querySelector(".board-size-slider");
   if (!slider) {
     return;
   }
@@ -69,12 +69,12 @@ function bindBoardSizeControl(gameManager) {
 }
 
 function bindAIControls(gameManager) {
-  var trainButton = document.querySelector(".ai-train-button");
-  var watchButton = document.querySelector(".ai-watch-button");
-  var restartButton = document.querySelector(".ai-restart-button");
-  var speedSelect = document.querySelector(".ai-speed-select");
-  var statusLabel = document.querySelector(".ai-status");
-  var boardSizeSlider = document.querySelector(".board-size-slider");
+  var trainButton = StackPage.querySelector(".ai-train-button");
+  var watchButton = StackPage.querySelector(".ai-watch-button");
+  var restartButton = StackPage.querySelector(".ai-restart-button");
+  var speedSelect = StackPage.querySelector(".ai-speed-select");
+  var statusLabel = StackPage.querySelector(".ai-status");
+  var boardSizeSlider = StackPage.querySelector(".board-size-slider");
   var aiPlayer = new AIPlayer(gameManager);
 
   if (!trainButton || !watchButton || !restartButton || !speedSelect || !statusLabel) {
@@ -226,7 +226,7 @@ window.requestAnimationFrame(function () {
   bindBoardSizeControl(gameManager);
 
   if (aiPlayer) {
-    var slider = document.querySelector(".board-size-slider");
+    var slider = StackPage.querySelector(".board-size-slider");
     if (slider) {
       slider.addEventListener("change", function () {
         aiPlayer.stopWatching();

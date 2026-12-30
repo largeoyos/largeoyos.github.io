@@ -1,0 +1,46 @@
+{
+  "title": "Build",
+  "url": "/tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/write_stream_readme.md.html",
+  "layout": "application",
+  "sourcePath": "tutorials/output/tutorial-collection/imports/papers/iVc/DCVC_讲解资源/代码核查快照/write_stream_readme.md.html",
+  "sourceHead": "<link rel=\"stylesheet\" href=\"../../DVC_%E8%AE%B2%E8%A7%A3%E8%B5%84%E6%BA%90/vendor/katex.min.css\">\n<link id=\"collection-math-css\" rel=\"stylesheet\" href=\"../../../../../math/katex.min.css\">\n<style id=\"collection-math-layout\"></style>\n<script defer=\"\" src=\"../../../../../math/katex.min.js\"></script>\n<script defer=\"\" src=\"../../../../../math/render.js\"></script>",
+  "sourceStyles": "stack-site/pages/4929b1b7ce87043b.css",
+  "sourceKind": "tutorials",
+  "sourceBodyClass": "",
+  "embeddedWidget": false,
+  "build": {
+    "list": "never"
+  }
+}
+
+<div class="source-document " ><main><a class="back" href="../../../../../../../%E6%95%99%E7%A8%8B%E5%90%88%E9%9B%86.html">← 返回教程合集</a><p class="source">来源：papers/iVc/DCVC_讲解资源/代码核查快照/write_stream_readme.md · <a href="write_stream_readme.md">原始 Markdown</a></p><p>Currently writing bitstream is very slow due to the auto-regressive model. If you want to write bitstream, you need to build the arithmetic coder first.</p>
+<h1 id="build">Build</h1>
+<ul>
+<li>
+<p>Build on Windows</p>
+<p>CMake and Visual Studio 2019 are needed.
+<code>bash
+cd src
+mkdir build
+cd build
+conda activate $YOUR_PY38_ENV_NAME
+cmake ../cpp -G "Visual Studio 16 2019" -A x64
+cmake --build . --config Release</code></p>
+</li>
+<li>
+<p>Build on Linux (recommended)</p>
+<p>CMake and g++ are needed.
+<code>bash
+sudo apt-get install cmake g++
+cd src
+mkdir build
+cd build
+conda activate $YOUR_PY38_ENV_NAME
+cmake ../cpp -DCMAKE_BUILD_TYPE=Release
+make -j</code></p>
+<h1 id="test">Test</h1>
+<p>Please append this into your test command:</p>
+</li>
+</ul>
+<pre><code>--write_stream True
+</code></pre></main><script src="../../DVC_%E8%AE%B2%E8%A7%A3%E8%B5%84%E6%BA%90/vendor/katex.min.js"></script><script>StackPage.querySelectorAll('[data-tex]').forEach(el=>katex.render(el.dataset.tex,el,{displayMode:el.classList.contains('display'),throwOnError:false,strict:'ignore',trust:false}));</script></div>

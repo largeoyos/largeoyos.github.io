@@ -148,7 +148,7 @@ function saveState(message = "进度已保存") {
 }
 
 function showToast(message) {
-  const toast = document.querySelector("#toast");
+  const toast = StackPage.querySelector("#toast");
   toast.textContent = message;
   toast.classList.add("show");
   clearTimeout(toastTimer);
@@ -156,12 +156,12 @@ function showToast(message) {
 }
 
 function renderNav() {
-  const nav = document.querySelector("#weekNav");
+  const nav = StackPage.querySelector("#weekNav");
   nav.innerHTML = plan.map((_, i) => `<a href="#week-${i + 1}" data-week-link="${i}">第 ${i + 1} 周</a>`).join("");
 }
 
 function renderWeeks() {
-  const container = document.querySelector("#weeksContainer");
+  const container = StackPage.querySelector("#weeksContainer");
   container.innerHTML = plan.map((week, wi) => {
     const taskRows = week.tasks.map((task, ti) => {
       const key = `${wi}-${ti}`;
@@ -202,7 +202,7 @@ function renderWeeks() {
 }
 
 function bindEvents() {
-  document.querySelector("#weeksContainer").addEventListener("click", event => {
+  StackPage.querySelector("#weeksContainer").addEventListener("click", event => {
     const check = event.target.closest(".task-check");
     if (!check) return;
     const row = check.closest(".task-row");
@@ -211,7 +211,7 @@ function bindEvents() {
     setTaskStatus(row, key, next);
   });
 
-  document.querySelector("#weeksContainer").addEventListener("change", event => {
+  StackPage.querySelector("#weeksContainer").addEventListener("change", event => {
     const row = event.target.closest(".task-row");
     if (!row) return;
     const key = row.dataset.task;
@@ -230,13 +230,13 @@ function bindEvents() {
     note._saveTimer = setTimeout(() => saveState(""), 400);
   });
 
-  document.querySelector("#themeButton").addEventListener("click", () => {
+  StackPage.querySelector("#themeButton").addEventListener("click", () => {
     state.theme = document.body.classList.toggle("dark") ? "dark" : "light";
     saveState("主题已切换");
   });
 
-  document.querySelector("#exportButton").addEventListener("click", exportData);
-  document.querySelector("#importInput").addEventListener("change", importData);
+  StackPage.querySelector("#exportButton").addEventListener("click", exportData);
+  StackPage.querySelector("#importInput").addEventListener("change", importData);
 }
 
 function setTaskStatus(row, key, status) {
@@ -248,7 +248,7 @@ function setTaskStatus(row, key, status) {
 }
 
 function hydrateNotes() {
-  document.querySelectorAll("[data-note]").forEach(field => {
+  StackPage.querySelectorAll("[data-note]").forEach(field => {
     field.value = state.notes[field.dataset.note] || field.value || "";
   });
 }
@@ -261,21 +261,21 @@ function updateSummary() {
   const actualMinutes = entries.reduce((sum, task) => sum + (Number(task.minutes) || 0), 0);
   const plannedMinutes = plan.flatMap(week => week.tasks).reduce((sum, task) => sum + task[2], 0);
 
-  document.querySelector("#progressPercent").textContent = percentage;
-  document.querySelector("#progressBar").style.width = `${percentage}%`;
-  document.querySelector("#completedCount").textContent = complete;
-  document.querySelector("#totalCount").textContent = total;
-  document.querySelector("#actualHours").textContent = (actualMinutes / 60).toFixed(1);
-  document.querySelector("#plannedHours").textContent = (plannedMinutes / 60).toFixed(1);
+  StackPage.querySelector("#progressPercent").textContent = percentage;
+  StackPage.querySelector("#progressBar").style.width = `${percentage}%`;
+  StackPage.querySelector("#completedCount").textContent = complete;
+  StackPage.querySelector("#totalCount").textContent = total;
+  StackPage.querySelector("#actualHours").textContent = (actualMinutes / 60).toFixed(1);
+  StackPage.querySelector("#plannedHours").textContent = (plannedMinutes / 60).toFixed(1);
 
   const currentWeek = findCurrentWeek();
-  document.querySelector("#currentPhase").textContent = currentWeek >= 0 ? `第 ${currentWeek + 1} 周` : "准备起步";
-  document.querySelector("#todayText").textContent = nextActionText();
-  document.querySelector("#lastSaved").textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "尚未保存";
+  StackPage.querySelector("#currentPhase").textContent = currentWeek >= 0 ? `第 ${currentWeek + 1} 周` : "准备起步";
+  StackPage.querySelector("#todayText").textContent = nextActionText();
+  StackPage.querySelector("#lastSaved").textContent = state.updatedAt ? new Date(state.updatedAt).toLocaleString("zh-CN", { hour12: false }) : "尚未保存";
 
   plan.forEach((week, wi) => {
     const weekDone = week.tasks.every((_, ti) => state.tasks[`${wi}-${ti}`]?.status === "done");
-    document.querySelector(`[data-week-link="${wi}"]`)?.classList.toggle("done", weekDone);
+    StackPage.querySelector(`[data-week-link="${wi}"]`)?.classList.toggle("done", weekDone);
   });
 }
 
@@ -335,13 +335,13 @@ function applyTheme() {
 }
 
 function observeWeeks() {
-  const links = [...document.querySelectorAll("[data-week-link]")];
+  const links = [...StackPage.querySelectorAll("[data-week-link]")];
   const observer = new IntersectionObserver(entries => {
     const visible = entries.filter(entry => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
     if (!visible) return;
     links.forEach(link => link.classList.toggle("active", link.getAttribute("href") === `#${visible.target.id}`));
   }, { rootMargin: "-20% 0px -65%", threshold: [0, .2, .5] });
-  document.querySelectorAll(".week-card").forEach(card => observer.observe(card));
+  StackPage.querySelectorAll(".week-card").forEach(card => observer.observe(card));
 }
 
 function formatMinutes(minutes) {

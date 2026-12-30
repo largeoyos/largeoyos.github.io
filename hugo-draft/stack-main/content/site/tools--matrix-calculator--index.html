@@ -1,0 +1,1201 @@
+{
+  "title": "矩阵计算工作站",
+  "url": "/tools/matrix-calculator/index.html",
+  "layout": "application",
+  "sourcePath": "tools/matrix-calculator/index.html",
+  "sourceHead": "<link rel=\"stylesheet\" href=\"../../css/style.css\">\n<link rel=\"stylesheet\" href=\"https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css\">\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/mathjs/12.4.1/math.min.js\">\n    </script>\n<script src=\"https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js\">\n    </script>\n<script src=\"https://cdnjs.cloudflare.com/ajax/libs/numeric/1.2.6/numeric.min.js\">\n    </script>\n<script src=\"https://cdn.jsdelivr.net/npm/nerdamer/nerdamer.core.min.js\">\n    </script>\n<script src=\"https://cdn.jsdelivr.net/npm/nerdamer/Algebra.min.js\">\n    </script>",
+  "sourceStyles": "stack-site/pages/3ffcca13608528b1.css",
+  "sourceKind": "tools",
+  "sourceBodyClass": "lab-page",
+  "embeddedWidget": false,
+  "build": {
+    "list": "never"
+  }
+}
+
+<div class="source-document lab-page" >
+
+
+
+<header class="tool-hero">
+    <div class="tool-hero-inner">
+        <div class="tool-kicker">UTILITY / 02</div>
+        <h1>矩阵计算工作站</h1>
+        <p>在同一工作区定义矩阵、组合运算并比较精确解与近似解，符号推导和数值分解各自保持清晰边界。</p>
+        <div class="hero-status" aria-label="工具特性">
+            <span>SYMBOLIC + NUMERIC</span>
+            <span>MAX 8 × 8</span>
+            <span>LATEX OUTPUT</span>
+        </div>
+    </div>
+</header>
+
+<main class="container matrix-shell">
+    <div class="mc-layout">
+        <aside class="mc-warehouse" aria-label="矩阵仓库">
+            <div class="warehouse-head">
+                <div class="panel-index">LIBRARY / 00</div>
+                <h2>矩阵仓库</h2>
+                <p id="warehouseCount">0 个矩阵</p>
+            </div>
+            <ul class="mc-warehouse-list" id="warehouseList"></ul>
+            <button class="btn-primary" id="btnDefineMatrix">+ 定义新矩阵</button>
+        </aside>
+
+        <section class="mc-main" aria-label="矩阵计算工作区">
+            <div class="workspace-topline">
+                <div class="dependency-state" id="dependencyState">
+                    <span class="status-code">ENGINE / READY</span>
+                    <span>计算组件已连接</span>
+                </div>
+                <div class="mc-mode" aria-label="结果显示模式">
+                    <label><input type="radio" name="displayMode" value="exact" checked="">精确解</label>
+                    <label><input type="radio" name="displayMode" value="approx">近似解</label>
+                </div>
+            </div>
+
+            <div class="workspace-body">
+                <div class="operation-grid">
+                    <section class="mc-section">
+                        <div class="section-head">
+                            <div>
+                                <div class="section-code">BLOCK 01 / OPERATE</div>
+                                <h3>核心运算</h3>
+                            </div>
+                            <p>加法、乘法使用 A 与 B；求逆和转置只作用于 A。</p>
+                        </div>
+                        <div class="section-body">
+                            <div class="selector-grid">
+                                <label class="selector-field" for="selectA">
+                                    <span class="field-label">Matrix A / 主矩阵</span>
+                                    <select id="selectA"></select>
+                                </label>
+                                <label class="selector-field" for="selectB">
+                                    <span class="field-label">Matrix B / 次矩阵</span>
+                                    <select id="selectB"></select>
+                                </label>
+                            </div>
+                            <div class="mc-op-row">
+                                <button class="btn-op accent" data-op="add">A + B</button>
+                                <button class="btn-op accent" data-op="mul">A × B</button>
+                                <button class="btn-op" data-op="inv">A⁻¹</button>
+                                <button class="btn-op" data-op="trans">Aᵀ</button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section class="mc-section">
+                        <div class="section-head">
+                            <div>
+                                <div class="section-code">BLOCK 02 / DECOMPOSE</div>
+                                <h3>矩阵分解</h3>
+                            </div>
+                            <p>分解仅针对当前选择的 A，SVD 只接受纯数值矩阵。</p>
+                        </div>
+                        <div class="section-body">
+                            <div class="mc-op-row decomp">
+                                <button class="btn-op green" data-dec="LU">LU</button>
+                                <button class="btn-op green" data-dec="QR">QR</button>
+                                <button class="btn-op green" data-dec="EIGEN">EIGEN</button>
+                                <button class="btn-op green" data-dec="SVD">SVD</button>
+                                <button class="btn-op green" data-dec="LDL">LDL</button>
+                            </div>
+                        </div>
+                    </section>
+                </div>
+
+                <section class="mc-result" aria-live="polite">
+                    <div class="result-head">
+                        <h3>OUTPUT / 计算结果</h3>
+                        <button class="utility-btn" id="btnCopyResult" type="button">复制纯文本</button>
+                    </div>
+                    <div class="mc-result-content" id="resultContent">
+                        <span>从仓库选择矩阵，或先定义一个新矩阵。</span>
+                    </div>
+                </section>
+
+                <div class="mc-save">
+                    <label>RESULT STORAGE<br>只可保存单个矩阵结果，分解结果不会被合并。</label>
+                    <label class="save-field" for="saveName">
+                        <span class="field-label">Name / 保存名称</span>
+                        <input type="text" id="saveName" value="ANS" maxlength="16" autocomplete="off">
+                    </label>
+                    <button class="btn-save" id="btnSave">存入仓库</button>
+                </div>
+            </div>
+        </section>
+    </div>
+</main>
+
+
+
+<!-- 定义矩阵模态框 -->
+<div class="modal-overlay" id="defineModal" role="presentation">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="matrixModalTitle">
+        <div class="modal-header">
+            <div class="section-code">LIBRARY / NEW MATRIX</div>
+            <h3 id="matrixModalTitle">定义新矩阵</h3>
+        </div>
+        <div class="modal-body">
+            <div class="modal-top">
+                <label class="name-field" for="matrixName">Name / 名称
+                    <input type="text" id="matrixName" value="A" maxlength="16" autocomplete="off">
+                </label>
+                <label for="matrixRows">Rows / 行
+                    <input type="number" id="matrixRows" value="3" min="1" max="8" step="1">
+                </label>
+                <label for="matrixCols">Cols / 列
+                    <input type="number" id="matrixCols" value="3" min="1" max="8" step="1">
+                </label>
+                <button class="btn-secondary" id="btnResize">调整网格</button>
+            </div>
+            <div class="matrix-grid-wrap">
+                <table class="matrix-grid" id="matrixGrid" aria-label="矩阵元素输入"></table>
+            </div>
+            <div class="modal-feedback" id="modalFeedback" aria-live="polite"></div>
+            <div class="modal-btns">
+                <button class="btn-secondary" id="btnIdentity">设为单位矩阵</button>
+                <button class="btn-secondary" id="btnClearGrid">清空</button>
+                <div style="flex:1"></div>
+                <button class="btn-secondary" id="btnCancelModal">取消</button>
+                <button class="btn-save" id="btnConfirmMatrix">确认并保存</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    'use strict';
+
+    const $ = id => StackPage.getElementById(id);
+    const missingLibraries = [
+        ['math.js', typeof math === 'undefined'],
+        ['KaTeX', typeof katex === 'undefined'],
+        ['numeric.js', typeof numeric === 'undefined'],
+        ['nerdamer', typeof nerdamer === 'undefined']
+    ].filter(([, missing]) => missing).map(([name]) => name);
+
+    if (missingLibraries.length) {
+        const message = `计算组件加载失败：${missingLibraries.join('、')}。请检查网络后刷新页面。`;
+        const result = $('resultContent');
+        result.replaceChildren();
+        const error = document.createElement('span');
+        error.className = 'mc-error';
+        error.textContent = message;
+        result.appendChild(error);
+        const state = $('dependencyState');
+        state.classList.add('error');
+        state.querySelector('.status-code').textContent = 'ENGINE / ERROR';
+        state.lastElementChild.textContent = '计算组件未就绪';
+        return;
+    }
+
+    // ======================== 数据 ========================
+    // matrixStore[name] = [[string_expr, ...], ...] (2D 符号表达式数组)
+    const MAX_MATRIX_SIZE = 8;
+    const matrixStore = {};
+    let currentResult = null;
+    let currentResultType = 'none'; // 'matrix' | 'dict' | 'string'
+    let _numericNote = '';          // 数值模式提示文字
+    let lastFocusedElement = null;
+
+    // ======================== DOM 引用 ========================
+    const warehouseList = $('warehouseList');
+    const warehouseCount = $('warehouseCount');
+    const selectA = $('selectA');
+    const selectB = $('selectB');
+    const resultContent = $('resultContent');
+    const saveName = $('saveName');
+    const defineModal = $('defineModal');
+    const matrixName = $('matrixName');
+    const matrixRows = $('matrixRows');
+    const matrixCols = $('matrixCols');
+    const matrixGrid = $('matrixGrid');
+    const modalFeedback = $('modalFeedback');
+    const btnCopyResult = $('btnCopyResult');
+
+    function showError(message, container = resultContent) {
+        container.replaceChildren();
+        const error = document.createElement('span');
+        error.className = 'mc-error';
+        error.textContent = String(message);
+        container.appendChild(error);
+    }
+
+    // ======================== 符号工具函数 ========================
+    // nerdamer 将 e/E 视为欧拉常数而非变量，此处做转义
+    function escE(expr) {
+        return expr.replace(/\be\b/g, '_e_').replace(/\bE\b/g, '_E_');
+    }
+    function unescE(expr) {
+        return expr.replace(/_e_/g, 'e').replace(/_E_/g, 'E');
+    }
+
+    function isNumericExpr(expr) {
+        try { return nerdamer(escE(expr)).variables().length === 0; } catch (e) { return false; }
+    }
+
+    function evalNumeric(expr) {
+        try {
+            const v = nerdamer(expr).evaluate().valueOf();
+            return typeof v === 'number' ? v : null;
+        } catch (e) { return null; }
+    }
+
+    // 精确模式：将原始表达式字符串转为 LaTeX，不经过 nerdamer 化简
+    function exactToLatex(expr) {
+        if (!expr || expr === '0' || expr === '1') return expr;
+        let s = unescE(expr);
+
+        // 1. 分数 — 避免将函数名（后接 '('）当作分母
+        s = s.replace(/\(([^)]*)\)\/(\(([^)]*)\))/g, '\\frac{$1}{$3}');
+        s = s.replace(/\(([^)]*)\)\/([a-zA-Z0-9]+)\b(?!\()/g, '\\frac{$1}{$2}');
+        s = s.replace(/\b([a-zA-Z0-9]+)\/\(([^)]*)\)/g, '\\frac{$1}{$2}');
+        s = s.replace(/\b([a-zA-Z0-9]+)\/([a-zA-Z0-9]+)\b(?!\()/g, '\\frac{$1}{$2}');
+
+        // 2. 指数（先于常数替换，避免 \pi 等干扰 \w 匹配）
+        s = s.replace(/\)\^\(([^)]*)\)/g, ')^{$1}');
+        s = s.replace(/\)\^(\w+)/g, ')^{$1}');
+        s = s.replace(/(\w+)\^\(([^)]*)\)/g, '$1^{$2}');
+        s = s.replace(/(\w+)\^(\w+)/g, '$1^{$2}');
+
+        // 3. 常数
+        s = s.replace(/\bpi\b/g, '\\pi');
+        // e 保持为 e（欧拉常数，nerdamer 也如此处理）
+
+        // 4. sqrt 特殊处理：括号转花括号
+        s = s.replace(/\bsqrt\(([^)]*)\)/g, '\\sqrt{$1}');
+
+        // 5. 函数名
+        s = s.replace(/\bsin\b/g, '\\sin');
+        s = s.replace(/\bcos\b/g, '\\cos');
+        s = s.replace(/\btan\b/g, '\\tan');
+        s = s.replace(/\blog\b/g, '\\log');
+        s = s.replace(/\bln\b/g, '\\ln');
+        s = s.replace(/\bexp\b/g, '\\exp');
+
+        // 6. 乘法
+        s = s.replace(/\*/g, '\\cdot ');
+
+        return s;
+    }
+
+    function formatCellVal(val, exact) {
+        if (typeof val !== 'number') return String(val);
+        if (!isFinite(val)) return val > 0 ? '\\infty' : '-\\infty';
+        if (exact) {
+            try {
+                const f = math.fraction(val);
+                const num = f.s * f.n;
+                const den = f.d;
+                if (den === 1) return String(num);
+                return `\\frac{${num}}{${den}}`;
+            } catch (e) { return val.toFixed(4); }
+        }
+        return val.toFixed(4);
+    }
+
+    function formatComplex(val, exact) {
+        if (!val || typeof val !== 'object' || val.re === undefined) return formatCellVal(val, exact);
+        const re = val.re || 0;
+        const im = val.im || 0;
+        if (Math.abs(im) < 1e-14) return formatCellVal(re, exact);
+        if (Math.abs(re) < 1e-14) {
+            const s = formatCellVal(im, exact);
+            return im >= 0 ? s + 'i' : '-' + s + 'i';
+        }
+        const rs = formatCellVal(re, exact);
+        const is = formatCellVal(Math.abs(im), exact);
+        return im >= 0 ? rs + ' + ' + is + 'i' : rs + ' - ' + is + 'i';
+    }
+
+    function formatCell(expr, exact) {
+        const displayExpr = unescE(expr);
+        if (expr === '0') return '0';
+        try {
+            if (exact) {
+                return exactToLatex(displayExpr);
+            }
+            const sym = nerdamer(expr);
+            const vars = sym.variables();
+            if (vars.length === 0) {
+                const num = sym.evaluate().valueOf();
+                if (typeof num === 'number' && isFinite(num)) return num.toFixed(4);
+            }
+            // 有变量时回退到精确显示
+            return exactToLatex(displayExpr);
+        } catch (e) {
+            try { return nerdamer(expr).toTeX(); } catch (e2) { return displayExpr; }
+        }
+    }
+
+    function matrixToLatex(data, exact) {
+        if (!data || data.length === 0) return '';
+        if (data instanceof math.Matrix || data.isMatrix) {
+            return mathMatrixToLatex(data, exact);
+        }
+        const rows = data.map(row =>
+            row.map(cell => formatCell(cell, exact)).join(' & ')
+        ).join(' \\\\ ');
+        return `\\begin{pmatrix} ${rows} \\end{pmatrix}`;
+    }
+
+    function mathMatrixToLatex(mat, exact) {
+        if (!mat) return '';
+        const arr = mat.toArray();
+        if (!Array.isArray(arr[0])) {
+            return `\\begin{pmatrix} ${arr.map(v => formatComplex(v, exact)).join(' & ')} \\end{pmatrix}`;
+        }
+        const rows = arr.map(row =>
+            row.map(v => formatComplex(v, exact)).join(' & ')
+        ).join(' \\\\ ');
+        return `\\begin{pmatrix} ${rows} \\end{pmatrix}`;
+    }
+
+    function renderLatex(latex, container) {
+        try {
+            katex.render(latex, container, { displayMode: true, throwOnError: false });
+        } catch (e) {
+            container.textContent = '渲染错误: ' + e.message;
+        }
+    }
+
+    function getDisplayMode() {
+        return StackPage.querySelector('input[name="displayMode"]:checked').value;
+    }
+
+    function isExact() { return getDisplayMode() === 'exact'; }
+
+    // ======================== 符号矩阵运算 ========================
+    function cloneData(data) {
+        return data.map(row => [...row]);
+    }
+
+    function symAdd(A, B) {
+        if (A.length !== B.length || A[0].length !== B[0].length) {
+            throw new Error('矩阵加法要求 A 与 B 的行列数完全相同。');
+        }
+        const result = [];
+        for (let i = 0; i < A.length; i++) {
+            result[i] = [];
+            for (let j = 0; j < A[i].length; j++) {
+                result[i][j] = nerdamer(`(${A[i][j]}) + (${B[i][j]})`).toString();
+            }
+        }
+        return result;
+    }
+
+    function symMul(A, B) {
+        if (A[0].length !== B.length) {
+            throw new Error('矩阵乘法要求 A 的列数等于 B 的行数。');
+        }
+        const m = A.length, p = A[0].length, n = B[0].length;
+        const result = [];
+        for (let i = 0; i < m; i++) {
+            result[i] = [];
+            for (let j = 0; j < n; j++) {
+                let sum = '0';
+                for (let k = 0; k < p; k++) {
+                    sum = nerdamer(`(${sum}) + (${A[i][k]}) * (${B[k][j]})`).toString();
+                }
+                result[i][j] = sum;
+            }
+        }
+        return result;
+    }
+
+    function symTrans(A) {
+        const rows = A.length, cols = A[0].length;
+        const result = [];
+        for (let j = 0; j < cols; j++) {
+            result[j] = [];
+            for (let i = 0; i < rows; i++) {
+                result[j][i] = A[i][j];
+            }
+        }
+        return result;
+    }
+
+    function getMinor(A, r, c) {
+        return A.filter((_, i) => i !== r).map(row => row.filter((_, j) => j !== c));
+    }
+
+    function symDet(A) {
+        const n = A.length;
+        if (n === 1) return A[0][0];
+        if (n === 2) {
+            return nerdamer(`(${A[0][0]}) * (${A[1][1]}) - (${A[0][1]}) * (${A[1][0]})`).toString();
+        }
+        let det = '0';
+        for (let j = 0; j < n; j++) {
+            const minorDet = symDet(getMinor(A, 0, j));
+            if (minorDet === '0') continue;
+            const term = j % 2 === 0
+                ? nerdamer(`(${A[0][j]}) * (${minorDet})`).toString()
+                : nerdamer(`-(${A[0][j]}) * (${minorDet})`).toString();
+            det = nerdamer(`(${det}) + (${term})`).expand().toString();
+        }
+        return det;
+    }
+
+    function symInv(A) {
+        const n = A.length;
+        if (n === 1) return [[nerdamer(`1/(${A[0][0]})`).toString()]];
+        const det = symDet(A);
+        if (det === '0') throw new Error('矩阵行列式为零，无法求逆');
+        const adj = [];
+        for (let i = 0; i < n; i++) {
+            adj[i] = [];
+            for (let j = 0; j < n; j++) {
+                const minorDet = symDet(getMinor(A, j, i));
+                adj[i][j] = (i + j) % 2 === 0
+                    ? minorDet
+                    : nerdamer(`-(${minorDet})`).expand().toString();
+            }
+        }
+        const result = [];
+        for (let i = 0; i < n; i++) {
+            result[i] = [];
+            for (let j = 0; j < n; j++) {
+                result[i][j] = nerdamer(`(${adj[i][j]}) / (${det})`).toString();
+            }
+        }
+        return result;
+    }
+
+    // ======================== 符号 LU 分解 (Gauss 消元) ========================
+    function symLU(A) {
+        const n = A.length;
+        const L = Array.from({ length: n }, () => Array(n).fill('0'));
+        const U = Array.from({ length: n }, () => Array(n).fill('0'));
+        const M = cloneData(A);
+
+        for (let k = 0; k < n; k++) {
+            const pivot = nerdamer.simplify(M[k][k]).toString();
+            if (pivot === '0') {
+                throw new Error(`LU 分解失败：第 ${k + 1} 行主元为零。请尝试行置换或检查矩阵是否奇异。`);
+            }
+            for (let i = k; i < n; i++) U[k][i] = M[k][i];
+            L[k][k] = '1';
+            for (let i = k + 1; i < n; i++) {
+                const factor = nerdamer(`(${M[i][k]}) / (${M[k][k]})`).toString();
+                L[i][k] = factor;
+                for (let j = k; j < n; j++) {
+                    M[i][j] = nerdamer(`(${M[i][j]}) - (${factor}) * (${M[k][j]})`).expand().toString();
+                }
+            }
+        }
+        return { L, U };
+    }
+
+    // ======================== 符号 QR 分解 (Gram–Schmidt) ========================
+    function symQR(A) {
+        const m = A.length, n = A[0].length;
+        if (n > 8) throw new Error('QR 分解矩阵过大，建议使用 8×8 以下的矩阵');
+
+        const Q = Array.from({ length: m }, () => Array(n).fill('0'));
+        const R = Array.from({ length: n }, () => Array(n).fill('0'));
+
+        for (let j = 0; j < n; j++) {
+            const v = [];
+            for (let i = 0; i < m; i++) v.push(A[i][j]);
+
+            for (let k = 0; k < j; k++) {
+                let dot = '0';
+                for (let i = 0; i < m; i++)
+                    dot = nerdamer(`(${dot}) + (${Q[i][k]}) * (${A[i][j]})`).toString();
+                R[k][j] = dot;
+                for (let i = 0; i < m; i++)
+                    v[i] = nerdamer(`(${v[i]}) - (${dot}) * (${Q[i][k]})`).expand().toString();
+            }
+
+            let normSq = '0';
+            for (let i = 0; i < m; i++)
+                normSq = nerdamer(`(${normSq}) + (${v[i]})^2`).expand().toString();
+
+            const norm = nerdamer(`sqrt(${normSq})`).toString();
+            R[j][j] = norm;
+
+            for (let i = 0; i < m; i++)
+                Q[i][j] = nerdamer(`(${v[i]}) / (${norm})`).toString();
+        }
+        return { Q, R };
+    }
+
+    // ======================== 符号 LDL^T 分解 ========================
+    function symLDL(A) {
+        const n = A.length;
+        for (let i = 0; i < n; i++) {
+            for (let j = 0; j < i; j++) {
+                const diff = nerdamer.simplify(
+                    nerdamer(`(${A[i][j]}) - (${A[j][i]})`).toString()
+                ).toString();
+                if (diff !== '0')
+                    throw new Error('LDL 分解仅适用于对称矩阵（A[i][j] = A[j][i]）');
+            }
+        }
+
+        const L = Array.from({ length: n }, () => Array(n).fill('0'));
+        const D = Array.from({ length: n }, () => Array(n).fill('0'));
+
+        for (let j = 0; j < n; j++) {
+            let dSum = A[j][j];
+            for (let k = 0; k < j; k++)
+                dSum = nerdamer(`(${dSum}) - (${L[j][k]})^2 * (${D[k][k]})`).expand().toString();
+            D[j][j] = dSum;
+
+            L[j][j] = '1';
+
+            for (let i = j + 1; i < n; i++) {
+                let lSum = A[i][j];
+                for (let k = 0; k < j; k++)
+                    lSum = nerdamer(`(${lSum}) - (${L[i][k]}) * (${L[j][k]}) * (${D[k][k]})`).expand().toString();
+                L[i][j] = nerdamer(`(${lSum}) / (${D[j][j]})`).toString();
+            }
+        }
+        return { L, D };
+    }
+
+    // ======================== 符号特征值分解（2×2） ========================
+    function symEigen2x2(A) {
+        const a = A[0][0], b = A[0][1], c = A[1][0], d = A[1][1];
+        const trace = nerdamer(`(${a}) + (${d})`).toString();
+        const det = nerdamer(`(${a}) * (${d}) - (${b}) * (${c})`).toString();
+        const disc = nerdamer(`(${trace})^2 - 4 * (${det})`).expand().toString();
+        const sqrtDisc = nerdamer(`sqrt(${disc})`).toString();
+        const λ1 = nerdamer(`((${trace}) + (${sqrtDisc})) / 2`).toString();
+        const λ2 = nerdamer(`((${trace}) - (${sqrtDisc})) / 2`).toString();
+
+        function eigenvec(λ) {
+            const bChk = nerdamer.simplify(b).toString();
+            if (bChk !== '0') {
+                const y = nerdamer(`-(${a} - (${λ})) / (${b})`).toString();
+                return ['1', y];
+            }
+            const cChk = nerdamer.simplify(c).toString();
+            if (cChk !== '0') {
+                const x = nerdamer(`-(${d} - (${λ})) / (${c})`).toString();
+                return [x, '1'];
+            }
+            return ['1', '0'];
+        }
+
+        const v1 = eigenvec(λ1), v2 = eigenvec(λ2);
+        return {
+            'P (特征向量)': [[v1[0], v2[0]], [v1[1], v2[1]]],
+            'D (特征值)': [[λ1, '0'], ['0', λ2]]
+        };
+    }
+
+    // ======================== 符号特征多项式（任意方阵） ========================
+    function symCharPoly(A) {
+        const n = A.length;
+        const B = A.map((row, i) => row.map((cell, j) => {
+            if (i === j) return cell === '0' ? '-λ' : `(${cell}) - λ`;
+            return cell;
+        }));
+        return symDet(B);
+    }
+
+    // ======================== 符号特征值提取（因式分解法） ========================
+    function extractRoot(factorStr, varName) {
+        try {
+            const esc = varName.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+            const re = new RegExp(esc, 'g');
+            const val0 = nerdamer(factorStr.replace(re, '0')).toString();
+            const val1 = nerdamer(factorStr.replace(re, '1')).toString();
+            const coeff = nerdamer('(' + val1 + ') - (' + val0 + ')').toString();
+            let root = nerdamer('-(' + val0 + ') / (' + coeff + ')').toString();
+            try { root = nerdamer.simplify(root).toString(); } catch (e) {}
+            return root;
+        } catch (e) { return null; }
+    }
+
+    function symFactorEigen(A) {
+        const poly = symCharPoly(A);
+        try {
+            const factored = nerdamer.factor(poly).toString();
+            if (factored === poly) return null; // 无法因式分解
+            const roots = [];
+            const regex = /\(([^()]+)\)(?:\^\(?(\d+)\)?)?/g;
+            let match;
+            while ((match = regex.exec(factored)) !== null) {
+                const factor = match[1].trim();
+                const power = match[2] ? parseInt(match[2]) : 1;
+                const root = extractRoot(factor, 'λ');
+                if (root === null) return null;
+                for (let p = 0; p < power; p++) roots.push(root);
+            }
+            if (roots.length !== A.length) return null;
+            return { poly, factored, roots };
+        } catch (e) { return null; }
+    }
+
+    // ======================== 数值分解 (math.js / numeric.js) ========================
+    function dataToMathMatrix(data) {
+        const arr = data.map(row =>
+            row.map(cell => {
+                const v = evalNumeric(cell);
+                if (v === null) throw new Error(`无法将表达式 "${cell}" 转换为数值`);
+                return v;
+            })
+        );
+        return math.matrix(arr);
+    }
+
+    function tryNumericDecomp(mode, data) {
+        const M = dataToMathMatrix(data);
+        let dict;
+        switch (mode) {
+            case 'QR': {
+                const { Q, R } = math.qr(M);
+                dict = { Q, R };
+                break;
+            }
+            case 'EIGEN': {
+                const eig = math.eigs(M);
+                const eVals = math.flatten(eig.values).valueOf();
+                const nE = eVals.length;
+                const DE = math.zeros(nE, nE);
+                for (let i = 0; i < nE; i++) DE.set([i, i], eVals[i]);
+                dict = { 'P (特征向量)': eig.vectors, 'D (特征值)': DE };
+                break;
+            }
+            case 'SVD': {
+                const arr = M.toArray();
+                if (typeof numeric === 'undefined' || typeof numeric.svd !== 'function')
+                    throw new Error('SVD 需要 numeric.js 库，但其未加载');
+                const sv = numeric.svd(arr);
+                const nS = sv.S.length;
+                const S = math.zeros(nS, nS);
+                for (let i = 0; i < nS; i++) S.set([i, i], sv.S[i]);
+                dict = {
+                    U: math.matrix(sv.U),
+                    S,
+                    V: math.matrix(sv.V)
+                };
+                break;
+            }
+            case 'LDL': {
+                const arr = M.toArray();
+                const n = arr.length;
+                for (let i = 0; i < n; i++) {
+                    for (let j = 0; j < i; j++) {
+                        if (Math.abs(arr[i][j] - arr[j][i]) > 1e-12) {
+                            throw new Error('LDL 分解仅适用于对称矩阵');
+                        }
+                    }
+                }
+                const L = math.identity(n).toArray();
+                const D = math.zeros(n, n).toArray();
+                for (let j = 0; j < n; j++) {
+                    let sum = 0;
+                    for (let k = 0; k < j; k++) sum += L[j][k] * L[j][k] * D[k][k];
+                    D[j][j] = arr[j][j] - sum;
+                    if (Math.abs(D[j][j]) < 1e-14) throw new Error('矩阵奇异，LDL 分解失败');
+                    for (let i = j + 1; i < n; i++) {
+                        sum = 0;
+                        for (let k = 0; k < j; k++) sum += L[i][k] * L[j][k] * D[k][k];
+                        L[i][j] = (arr[i][j] - sum) / D[j][j];
+                    }
+                }
+                dict = { 'L (下三角)': math.matrix(L), 'D (对角型)': math.matrix(D) };
+                break;
+            }
+        }
+        return dict;
+    }
+
+    // ======================== 刷新仓库 & 选择框 ========================
+    function replaceSelectOptions(select, names, previousValue) {
+        select.replaceChildren(...names.map(name => {
+            const option = document.createElement('option');
+            option.value = name;
+            option.textContent = name;
+            return option;
+        }));
+        if (names.includes(previousValue)) select.value = previousValue;
+    }
+
+    function refreshSelects() {
+        const names = Object.keys(matrixStore);
+        const aVal = selectA.value;
+        const bVal = selectB.value;
+        replaceSelectOptions(selectA, names, aVal);
+        replaceSelectOptions(selectB, names, bVal);
+    }
+
+    function dataPreview(data) {
+        try {
+            return data.map(row =>
+                row.map(c => {
+                    const s = nerdamer(escE(c)).toString();
+                    return unescE(s.length > 10 ? s.slice(0, 10) + '…' : s);
+                }).join(' ')
+            ).join(' \\ ');
+        } catch (e) { return ''; }
+    }
+
+    function setActiveWarehouseItem(name) {
+        StackPage.querySelectorAll('.matrix-item').forEach(item => {
+            item.classList.toggle('active', item.dataset.name === name);
+        });
+    }
+
+    function selectMatrix(name) {
+        const data = matrixStore[name];
+        if (!data) return;
+        currentResult = data;
+        currentResultType = 'matrix';
+        selectA.value = name;
+        _numericNote = '';
+        renderCurrentResult();
+        setActiveWarehouseItem(name);
+    }
+
+    function refreshWarehouse() {
+        const names = Object.keys(matrixStore);
+        warehouseCount.textContent = `${names.length} 个矩阵`;
+        warehouseList.replaceChildren(...names.map(name => {
+            const data = matrixStore[name];
+            const item = document.createElement('li');
+            const button = document.createElement('button');
+            const label = document.createElement('span');
+            const size = document.createElement('small');
+            button.type = 'button';
+            button.className = 'matrix-item';
+            button.dataset.name = name;
+            button.title = data ? dataPreview(data) : '';
+            label.textContent = name;
+            size.textContent = data ? `${data.length}×${data[0].length}` : '';
+            button.append(label, size);
+            button.addEventListener('click', () => selectMatrix(name));
+            item.appendChild(button);
+            return item;
+        }));
+        refreshSelects();
+    }
+
+    // ======================== 显示结果 ========================
+    function renderCurrentResult() {
+        const exact = isExact();
+        if (currentResultType === 'matrix') {
+            renderLatex(matrixToLatex(currentResult, exact), resultContent);
+        } else if (currentResultType === 'dict') {
+            const parts = [];
+            for (const [key, mat] of Object.entries(currentResult)) {
+                parts.push(`\text{${key}} = ${matrixToLatex(mat, exact)}`);
+            }
+            renderLatex(parts.join('\quad'), resultContent);
+        } else if (currentResultType === 'string') {
+            showError(currentResult);
+        } else {
+            resultContent.replaceChildren();
+            const placeholder = document.createElement('span');
+            placeholder.style.color = '#5d6b7b';
+            placeholder.textContent = '从仓库选择矩阵，或先定义一个新矩阵。';
+            resultContent.appendChild(placeholder);
+        }
+        if (_numericNote) {
+            const note = document.createElement('div');
+            note.className = 'numeric-note';
+            note.textContent = _numericNote;
+            resultContent.appendChild(note);
+        }
+    }
+
+    function valueToRows(value) {
+        if (value && (value instanceof math.Matrix || value.isMatrix)) return value.toArray();
+        return Array.isArray(value) ? value : [[value]];
+    }
+
+    function matrixToPlainText(value) {
+        return valueToRows(value).map(row =>
+            (Array.isArray(row) ? row : [row]).map(cell => unescE(String(cell))).join('\t')
+        ).join('\n');
+    }
+
+    function currentResultToPlainText() {
+        if (currentResultType === 'matrix') return matrixToPlainText(currentResult);
+        if (currentResultType === 'dict') {
+            return Object.entries(currentResult).map(([key, value]) => `${key}\n${matrixToPlainText(value)}`).join('\n\n');
+        }
+        return currentResultType === 'string' ? String(currentResult) : '';
+    }
+
+    btnCopyResult.addEventListener('click', async () => {
+        const text = currentResultToPlainText();
+        if (!text) return;
+        try {
+            await navigator.clipboard.writeText(text);
+            btnCopyResult.textContent = '已复制';
+            window.setTimeout(() => { btnCopyResult.textContent = '复制纯文本'; }, 1200);
+        } catch (error) {
+            showError('复制失败，请手动选择结果。');
+        }
+    });
+
+    // ======================== 添加矩阵 ========================
+    function addMatrix(name, data) {
+        _numericNote = '';
+        // 转义 e/E 为 _e_/_E_，使 nerdamer 将其视为变量而非欧拉常数
+        matrixStore[name] = data.map(row => row.map(cell => escE(String(cell))));
+        refreshWarehouse();
+        currentResult = matrixStore[name];
+        currentResultType = 'matrix';
+        renderCurrentResult();
+        setActiveWarehouseItem(name);
+    }
+
+    // ======================== 运算入口 ========================
+    function performOp(type) {
+        const aName = selectA.value;
+        const bName = selectB.value;
+        if (!aName || !matrixStore[aName]) {
+            showError('请先选择矩阵 A');
+            return;
+        }
+        const A = matrixStore[aName];
+        _numericNote = '';
+        try {
+            let res;
+            switch (type) {
+                case 'add':
+                    if (!bName || !matrixStore[bName]) throw new Error('请选择矩阵 B');
+                    res = symAdd(A, matrixStore[bName]);
+                    break;
+                case 'mul':
+                    if (!bName || !matrixStore[bName]) throw new Error('请选择矩阵 B');
+                    res = symMul(A, matrixStore[bName]);
+                    break;
+                case 'inv':
+                    if (A.length !== A[0].length) throw new Error('求逆需要方阵');
+                    if (A.length > 6) throw new Error('为避免浏览器长时间卡住，求逆最多支持 6×6 矩阵。');
+                    res = symInv(A);
+                    break;
+                case 'trans':
+                    res = symTrans(A);
+                    break;
+            }
+            currentResult = res;
+            currentResultType = 'matrix';
+            renderCurrentResult();
+        } catch (e) {
+            showError(e.message || String(e));
+        }
+    }
+
+    function performDecomp(mode) {
+        const aName = selectA.value;
+        if (!aName || !matrixStore[aName]) {
+            showError('请先选择矩阵 A');
+            return;
+        }
+        const A = matrixStore[aName];
+        _numericNote = '';
+
+        try {
+            if (Math.max(A.length, A[0].length) > 6) {
+                throw new Error('为避免浏览器长时间卡住，矩阵分解最多支持 6×6。');
+            }
+            // LU: 符号
+            if (mode === 'LU') {
+                if (A.length !== A[0].length) throw new Error('LU 分解需要方阵');
+                const { L, U } = symLU(A);
+                currentResult = { L, U };
+                currentResultType = 'dict';
+                renderCurrentResult();
+                return;
+            }
+
+            // LDL: 符号
+            if (mode === 'LDL') {
+                if (A.length !== A[0].length) throw new Error('LDL 分解需要方阵');
+                const { L, D } = symLDL(A);
+                currentResult = { L, D };
+                currentResultType = 'dict';
+                renderCurrentResult();
+                return;
+            }
+
+            // QR: 符号 Gram–Schmidt
+            if (mode === 'QR') {
+                const { Q, R } = symQR(A);
+                currentResult = { Q, R };
+                currentResultType = 'dict';
+                renderCurrentResult();
+                return;
+            }
+
+            // EIGEN: 2×2 符号，3×3+ 纯数值用 math.eigs，符号展示特征多项式
+            if (mode === 'EIGEN') {
+                if (A.length !== A[0].length) throw new Error('特征值分解需要方阵');
+
+                if (A.length === 2) {
+                    currentResult = symEigen2x2(A);
+                    currentResultType = 'dict';
+                    renderCurrentResult();
+                    return;
+                }
+
+                // 3×3+：检查是否纯数值
+                let allNumeric = true;
+                for (const row of A)
+                    for (const cell of row)
+                        if (!isNumericExpr(cell)) { allNumeric = false; break; }
+
+                if (allNumeric) {
+                    const M = dataToMathMatrix(A);
+                    const eig = math.eigs(M);
+                    const eVals = math.flatten(eig.values).valueOf();
+                    const nE = eVals.length;
+                    const DE = math.zeros(nE, nE);
+                    for (let i = 0; i < nE; i++) DE.set([i, i], eVals[i]);
+                    currentResult = { 'P (特征向量)': eig.vectors, 'D (特征值)': DE };
+                    currentResultType = 'dict';
+                    _numericNote = '⚠ 大于 2×2 的矩阵使用 math.js 数值模式计算特征值';
+                    renderCurrentResult();
+                    return;
+                }
+
+                // 符号矩阵：尝试因式分解提取特征值
+                const factorResult = symFactorEigen(A);
+                if (factorResult) {
+                    const { poly, factored, roots } = factorResult;
+                    // 构建特征值对角矩阵 D
+                    const nR = A.length;
+                    const D = Array.from({ length: nR }, () => Array(nR).fill('0'));
+                    for (let i = 0; i < nR; i++) D[i][i] = roots[i];
+                    currentResult = { '特征多项式 (因式分解)': [[factored]], 'D (特征值)': D };
+                    currentResultType = 'dict';
+                    renderCurrentResult();
+                    return;
+                }
+
+                // 无法因式分解：展示特征多项式
+                const poly = symCharPoly(A);
+                renderLatex('\\text{特征多项式:}\\quad \\det(A - \\lambda I) = ' + nerdamer(poly).toTeX(), resultContent);
+                const note = document.createElement('div');
+                note.style.cssText = 'color:#fab387;font-size:12px;margin-top:8px;text-align:center;';
+                note.textContent = '⚠ 包含符号变量的矩阵大于 2×2 无法直接因式分解出特征值，仅展示特征多项式。';
+                resultContent.appendChild(note);
+                return;
+            }
+
+            // SVD: 数值兜底
+            if (mode === 'SVD') {
+                // 检查纯数值
+                for (const row of A)
+                    for (const cell of row)
+                        if (!isNumericExpr(cell))
+                            throw new Error('SVD 分解需要纯数值矩阵。表达式 "' + cell + '" 包含符号变量。');
+                const dict = tryNumericDecomp('SVD', A);
+                currentResult = dict;
+                currentResultType = 'dict';
+                _numericNote = '⚠ SVD 分解使用 numeric.js 数值模式计算';
+                renderCurrentResult();
+                return;
+            }
+
+            showError('未知的分解类型');
+        } catch (e) {
+            showError(e.message || String(e));
+        }
+    }
+
+    // ======================== 保存 ========================
+    function validateMatrixName(rawName) {
+        const name = rawName.trim();
+        if (!/^[A-Za-z_\u4e00-\u9fa5][A-Za-z0-9_\u4e00-\u9fa5]{0,15}$/.test(name)) {
+            throw new Error('名称需以字母、中文或下划线开头，最长 16 个字符。');
+        }
+        return name;
+    }
+
+    function saveResult() {
+        if (currentResultType !== 'matrix' || !Array.isArray(currentResult)) {
+            showError('请确保当前结果是单个矩阵');
+            return;
+        }
+        let name;
+        try {
+            name = validateMatrixName(saveName.value || 'ANS');
+        } catch (error) {
+            showError(error.message);
+            return;
+        }
+        let finalName = name;
+        if (matrixStore[name]) {
+            let i = 1;
+            while (matrixStore[name + '_' + i]) i++;
+            finalName = name + '_' + i;
+        }
+        addMatrix(finalName, cloneData(currentResult));
+        saveName.value = finalName;
+    }
+
+    // ======================== 模态框 ========================
+    function getGridSize() {
+        const rows = Number(matrixRows.value);
+        const cols = Number(matrixCols.value);
+        if (!Number.isInteger(rows) || !Number.isInteger(cols) || rows < 1 || cols < 1 || rows > MAX_MATRIX_SIZE || cols > MAX_MATRIX_SIZE) {
+            throw new Error(`矩阵行列数必须是 1—${MAX_MATRIX_SIZE} 的整数。`);
+        }
+        return { rows, cols };
+    }
+
+    function buildGrid(rows, cols) {
+        matrixGrid.replaceChildren();
+        for (let i = 0; i < rows; i++) {
+            const tr = document.createElement('tr');
+            for (let j = 0; j < cols; j++) {
+                const td = document.createElement('td');
+                const input = document.createElement('input');
+                input.type = 'text';
+                input.value = i === j ? '1' : '0';
+                input.dataset.r = i;
+                input.dataset.c = j;
+                input.maxLength = 80;
+                input.autocomplete = 'off';
+                input.setAttribute('aria-label', `第 ${i + 1} 行第 ${j + 1} 列`);
+                td.appendChild(input);
+                tr.appendChild(td);
+            }
+            matrixGrid.appendChild(tr);
+        }
+    }
+
+    function validateExpression(expression, row, col) {
+        if (expression.length > 80) throw new Error(`第 ${row + 1} 行第 ${col + 1} 列表达式过长。`);
+        try {
+            nerdamer(escE(expression));
+        } catch (error) {
+            throw new Error(`第 ${row + 1} 行第 ${col + 1} 列不是有效表达式。`);
+        }
+        return expression;
+    }
+
+    function readGrid() {
+        const { rows, cols } = getGridSize();
+        const data = [];
+        for (let i = 0; i < rows; i++) {
+            const row = [];
+            for (let j = 0; j < cols; j++) {
+                const input = matrixGrid.querySelector(`input[data-r="${i}"][data-c="${j}"]`);
+                const raw = input ? input.value.trim() : '';
+                row.push(validateExpression(raw === '' ? '0' : raw, i, j));
+            }
+            data.push(row);
+        }
+        return data;
+    }
+
+    function closeDefineModal() {
+        defineModal.classList.remove('show');
+        modalFeedback.textContent = '';
+        if (lastFocusedElement) lastFocusedElement.focus();
+    }
+
+    function openDefineModal() {
+        const existing = Object.keys(matrixStore).filter(n => /^[A-Z]$/.test(n));
+        const used = new Set(existing);
+        let suggested = '';
+        for (let c = 65; c <= 90; c++) {
+            if (!used.has(String.fromCharCode(c))) {
+                suggested = String.fromCharCode(c);
+                break;
+            }
+        }
+        lastFocusedElement = document.activeElement;
+        matrixName.value = suggested || 'M' + Object.keys(matrixStore).length;
+        matrixRows.value = 3;
+        matrixCols.value = 3;
+        modalFeedback.textContent = '';
+        buildGrid(3, 3);
+        defineModal.classList.add('show');
+        matrixName.focus();
+    }
+
+    // ======================== 事件绑定 ========================
+    StackPage.querySelectorAll('[data-op]').forEach(btn => {
+        btn.addEventListener('click', () => performOp(btn.dataset.op));
+    });
+
+    StackPage.querySelectorAll('[data-dec]').forEach(btn => {
+        btn.addEventListener('click', () => performDecomp(btn.dataset.dec));
+    });
+
+    StackPage.querySelectorAll('input[name="displayMode"]').forEach(rb => {
+        rb.addEventListener('change', renderCurrentResult);
+    });
+
+    $('btnSave').addEventListener('click', saveResult);
+    $('btnDefineMatrix').addEventListener('click', openDefineModal);
+
+    $('btnResize').addEventListener('click', () => {
+        try {
+            const { rows, cols } = getGridSize();
+            const oldData = {};
+            matrixGrid.querySelectorAll('input').forEach(input => {
+                oldData[input.dataset.r + ',' + input.dataset.c] = input.value;
+            });
+            buildGrid(rows, cols);
+            matrixGrid.querySelectorAll('input').forEach(input => {
+                const key = input.dataset.r + ',' + input.dataset.c;
+                if (oldData[key] !== undefined) input.value = oldData[key];
+            });
+            modalFeedback.textContent = '';
+        } catch (error) {
+            modalFeedback.textContent = error.message;
+        }
+    });
+
+    $('btnIdentity').addEventListener('click', () => {
+        try {
+            const { rows, cols } = getGridSize();
+            buildGrid(rows, cols);
+            modalFeedback.textContent = '';
+        } catch (error) {
+            modalFeedback.textContent = error.message;
+        }
+    });
+
+    $('btnClearGrid').addEventListener('click', () => {
+        matrixGrid.querySelectorAll('input').forEach(input => { input.value = ''; });
+        modalFeedback.textContent = '';
+    });
+
+    $('btnConfirmMatrix').addEventListener('click', () => {
+        try {
+            const name = validateMatrixName(matrixName.value || 'M');
+            if (matrixStore[name]) throw new Error(`矩阵 ${name} 已存在，请使用新名称。`);
+            const matrix = readGrid();
+            addMatrix(name, matrix);
+            closeDefineModal();
+        } catch (error) {
+            modalFeedback.textContent = error.message;
+        }
+    });
+
+    $('btnCancelModal').addEventListener('click', closeDefineModal);
+
+    defineModal.addEventListener('click', event => {
+        if (event.target === defineModal) closeDefineModal();
+    });
+
+    document.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && defineModal.classList.contains('show')) closeDefineModal();
+    });
+
+    // ======================== 初始化 ========================
+    addMatrix('A', [
+        ['1', '0', '0'],
+        ['0', '1', '0'],
+        ['0', '0', '1']
+    ]);
+})();
+</script>
+
+
+</div>
